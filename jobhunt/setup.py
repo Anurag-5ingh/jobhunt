@@ -277,7 +277,8 @@ def doctor() -> int:
 # --------------------------------------------------------------------------- privacy
 HOOK = """#!/bin/sh
 # installed by `python3 -m jobhunt privacy-check --install-hook`: blocks commits that contain personal data
-cd "$(git rev-parse --show-toplevel)" && python3 -m jobhunt privacy-check --staged
+PY="{python}"; [ -x "$PY" ] || PY=python3
+cd "$(git rev-parse --show-toplevel)" && "$PY" -m jobhunt privacy-check --staged
 """
 GENERIC_LEAKS = [  # personal-looking things that should never be committed, whoever the user is
     (re.compile(r"/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/"), "absolute home path"),
@@ -292,7 +293,7 @@ def install_hook(quiet: bool = False) -> None:
         return
     h = ROOT / ".git" / "hooks" / "pre-commit"
     h.parent.mkdir(parents=True, exist_ok=True)
-    h.write_text(HOOK)
+    h.write_text(HOOK.format(python=os.path.realpath(sys.executable)))
     h.chmod(0o755)
     if not quiet:
         print(f"installed {h.relative_to(ROOT)}")
