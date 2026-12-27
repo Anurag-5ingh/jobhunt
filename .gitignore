@@ -1,0 +1,66 @@
+# ALLOW-LIST: everything is ignored unless listed below. Personal data (data/, resume/, Applications.xlsx, browser
+# profile, prep notes...) therefore can never be committed by accident. To publish a new generic file, add a "!" line
+# and run `python3 -m jobhunt privacy-check` before committing.
+/*
+!/.gitignore
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/LICENSE
+!/docs/
+!/templates/
+
+# --- core package (Python stdlib only) and browser scripts
+!/jobhunt/
+/jobhunt/**/__pycache__/
+/jobhunt/browser/*.gen.js
+/jobhunt/browser/autofill_page.js
+/jobhunt/browser/gen/
+
+# --- runners and generic portal scripts (research/ is mostly personal one-offs: allow-list only)
+!/research/
+/research/*
+!/research/pw.js
+!/research/open.js
+!/research/pwcmd.sh
+!/research/jh_new.py
+!/research/jh_urls.py
+!/research/nk_scan.js
+!/research/nk_scan_urls.py
+!/research/nk_jd.js
+!/research/nk_batch_build.py
+!/research/naukri_record.py
+!/research/naukri_activity.js
+!/research/profile_activity.py
+!/research/hr_search.js
+!/research/hr_batch_build.py
+!/research/ih_matches.js
+!/research/ih_apply.js
+!/research/ih_jd.js
+!/research/gmail_read.py
+!/research/li_posts.js
+!/research/outreach_filter.py
+!/research/mk_autofill.py
+!/research/mk_wd.py
+!/research/wdfull.sh
+!/research/review_check.py
+!/research/sr_scripts.py
+!/research/passport_photo.swift
+!/research/run/
+/research/run/*
+!/research/run/nk_nvites.js
+!/research/run/nk_reco.js
+!/research/run/nk_ext_urls.js
+!/research/run/lever1.js
+!/research/run/keka_apply.js
+!/research/run/wd_full.js
+!/research/run/wd_submit.js
+
+# --- never, even inside allowed folders
+**/.DS_Store
+**/__pycache__/
+*.pyc
+.env
+*.key
+*credentials*.json
+*token*.json

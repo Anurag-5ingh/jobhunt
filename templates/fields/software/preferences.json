@@ -1,0 +1,63 @@
+{
+  "role": "software engineer, software developer, software development engineer, sde, backend, devops, full stack, java developer, node.js developer, python developer, platform engineer, cloud engineer, site reliability",
+  "location": "india",
+  "location_priority": [
+    [
+      "bangalore",
+      "bengaluru"
+    ],
+    [
+      "hyderabad",
+      "secunderabad"
+    ],
+    [
+      "gurugram",
+      "gurgaon",
+      "delhi",
+      "new delhi",
+      "noida",
+      "ncr"
+    ],
+    [
+      "pune"
+    ],
+    [
+      "chennai"
+    ],
+    [
+      "mumbai"
+    ],
+    [
+      "remote"
+    ]
+  ],
+  "level": "mid",
+  "max_required_years": 3,
+  "exclude": "staff, principal, manager, director, lead, architect, intern, expert, vice president, avp, sap, abap, servicenow, salesforce, mainframe, cobol, qa analyst, test analyst, embedded, firmware, asic, platform engineer, claude",
+  "preferred_years": [
+    2,
+    3
+  ],
+  "server_keywords": [
+    "software",
+    "developer",
+    "devops",
+    "backend"
+  ],
+  "exclude_companies": "Amazon, AWS, Google, Microsoft, Meta, Apple, Netflix",
+  "naukri_skip_companies": "infosys|accenture|capgemini|cognizant|\\bcgi\\b|\\bhcl|\\btcs\\b|tata consultancy|wipro|tech mahindra|ltimindtree|lti mindtree|mphasis|hexaware|birlasoft|sonata|cyient|quess|teamlease|adecco|randstad|nityo|teksystems|diverse lynx|insight global|careernet|recruit|staffing|hr solution|hr services|manpower|creative hands|placement|talent|consultants\\b|consultancy services|confidential|client of|leading|ntt data|\\bdxc\\b|\\batos\\b|genpact|igate|l&t technology|kpit|mindtree|sasken",
+  "naukri_keywords": [
+    "java developer",
+    "backend developer",
+    "software engineer",
+    "full stack developer",
+    "node js developer"
+  ],
+  "language_filter": true,
+  "infra_last": true,
+  "senior_title_filter": true,
+  "field": "software",
+  "_doc": "Search preferences (copied to data/preferences.json by `jobhunt init`). See docs/CONFIG.md for every key.",
+  "_exclude_companies_note": "companies never applied to automatically (remove names to allow them)",
+  "scan_skip_titles": "quality analyst|\\bqa\\b|test|sap\\b|wordpress|mainframe|cobol|technician|recruiter"
+}

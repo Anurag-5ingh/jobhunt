@@ -1,0 +1,56 @@
+{
+  "_doc": "Search preferences for any field (copied to data/preferences.json by `jobhunt init`). See docs/CONFIG.md.",
+  "field": "accounting",
+  "role": "accountant, accounts executive, senior accountant, accounts payable, accounts receivable, gst accountant, finance executive, financial analyst",
+  "location": "india",
+  "location_priority": [
+    [
+      "bangalore",
+      "bengaluru"
+    ],
+    [
+      "hyderabad",
+      "secunderabad"
+    ],
+    [
+      "gurugram",
+      "gurgaon",
+      "delhi",
+      "new delhi",
+      "noida",
+      "ncr"
+    ],
+    [
+      "pune"
+    ],
+    [
+      "chennai"
+    ],
+    [
+      "mumbai"
+    ],
+    [
+      "remote"
+    ]
+  ],
+  "level": "mid",
+  "max_required_years": 5,
+  "preferred_years": [
+    2,
+    3,
+    4
+  ],
+  "exclude": "intern, trainee, director, vice president, head of, cashier, data entry, sales",
+  "exclude_companies": "",
+  "server_keywords": [],
+  "naukri_keywords": [
+    "accountant",
+    "accounts executive",
+    "gst accountant",
+    "accounts payable"
+  ],
+  "naukri_skip_companies": "staffing|recruit|placement|manpower|consultants\\b|hr solution|hr services",
+  "language_filter": false,
+  "infra_last": false,
+  "senior_title_filter": true
+}

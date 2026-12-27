@@ -1,0 +1,19 @@
+Software Engineer
+Global benchmark JD (built 2026-12-04 from the requirements that appear in at least 20% of 60 real backend/SWE JDs the user applied to). Used by `jobhunt ats` to score the master/standard resume.
+
+Responsibilities
+- Design, build and maintain scalable, secure backend services and REST APIs using Java, Spring Boot, Python and JavaScript/TypeScript.
+- Build microservices and full stack features, working with frontend teams using React.
+- Deploy on cloud platforms (AWS, Azure or GCP) with Docker containers, Kubernetes and CI/CD pipelines.
+- Work with SQL and relational databases such as PostgreSQL.
+- Contribute to software architecture, code reviews, debugging and troubleshooting of production issues.
+- Implement monitoring, logging and observability; drive automation across the SDLC.
+- Use AI tools such as GitHub Copilot and LLM-based solutions to improve developer productivity.
+- Follow Agile practices and use Git for version control.
+
+Requirements
+- 3+ years of software development experience.
+- Bachelor's degree in Computer Science, Engineering or a related field.
+- Strong skills in Java, Spring, Python, JavaScript, TypeScript and SQL.
+- Experience with REST APIs, microservices, AWS, Docker, Kubernetes and CI/CD.
+- Strong collaboration and communication skills, problem solving, documentation, ownership, analytical skills, innovation, continuous learning and stakeholder management.

@@ -1,0 +1,505 @@
+{
+ "Java": [],
+ "JavaScript": [
+  "js",
+  "ecmascript"
+ ],
+ "TypeScript": [],
+ "Python": [],
+ "Go": [
+  "golang"
+ ],
+ "C++": [
+  "cpp"
+ ],
+ "C#": [],
+ "C": [],
+ "Kotlin": [],
+ "Scala": [],
+ "Rust": [],
+ "Ruby": [],
+ "PHP": [],
+ "Swift": [],
+ "SQL": [],
+ "PL/SQL": [],
+ "Bash": [
+  "shell scripting",
+  "shell scripts",
+  "shell script"
+ ],
+ "PowerShell": [],
+ "Spring Boot": [
+  "springboot",
+  "spring-boot"
+ ],
+ "Spring": [
+  "spring framework"
+ ],
+ "Spring MVC": [],
+ "Spring Cloud": [],
+ "Spring Security": [],
+ "Hibernate": [],
+ "JPA": [],
+ "Maven": [],
+ "Gradle": [],
+ "Node.js": [
+  "nodejs",
+  "node js"
+ ],
+ "NestJS": [
+  "nest.js"
+ ],
+ "Express.js": [
+  "Express",
+  "expressjs"
+ ],
+ "Django": [],
+ "Flask": [],
+ "FastAPI": [],
+ ".NET": [
+  "dotnet",
+  ".net core",
+  "asp.net",
+  "asp.net core"
+ ],
+ "Ruby on Rails": [
+  "Rails"
+ ],
+ "GraphQL": [],
+ "gRPC": [],
+ "REST": [
+  "restful",
+  "rest api",
+  "rest apis",
+  "restful apis",
+  "restful services"
+ ],
+ "SOAP": [],
+ "Microservices": [
+  "microservice",
+  "micro-services",
+  "microservices architecture"
+ ],
+ "Event-driven architecture": [
+  "event-driven",
+  "event driven"
+ ],
+ "WebSockets": [
+  "websocket"
+ ],
+ "Protobuf": [
+  "protocol buffers"
+ ],
+ "OpenAPI": [
+  "swagger"
+ ],
+ "JSON": [],
+ "XML": [],
+ "YAML": [],
+ "OAuth": [
+  "oauth2",
+  "oauth 2.0"
+ ],
+ "JWT": [],
+ "Domain-driven design": [
+  "ddd"
+ ],
+ "CQRS": [],
+ "Event sourcing": [],
+ "Full stack": [
+  "full-stack",
+  "fullstack"
+ ],
+ "Frontend": [
+  "front-end",
+  "front end"
+ ],
+ "Backend": [
+  "back-end",
+  "back end"
+ ],
+ "React": [
+  "react.js",
+  "reactjs"
+ ],
+ "Angular": [
+  "angularjs"
+ ],
+ "Vue.js": [
+  "vue",
+  "vuejs"
+ ],
+ "Next.js": [
+  "nextjs"
+ ],
+ "Redux": [],
+ "HTML": [
+  "html5"
+ ],
+ "CSS": [
+  "css3"
+ ],
+ "Tailwind CSS": [
+  "tailwind"
+ ],
+ "Bootstrap": [],
+ "jQuery": [],
+ "Webpack": [],
+ "Web applications": [
+  "web application",
+  "web-based applications",
+  "web based applications",
+  "web apps"
+ ],
+ "PostgreSQL": [
+  "postgres"
+ ],
+ "MySQL": [],
+ "MongoDB": [
+  "mongo"
+ ],
+ "Redis": [],
+ "Elasticsearch": [
+  "elastic search"
+ ],
+ "OpenSearch": [],
+ "Cassandra": [],
+ "DynamoDB": [],
+ "Oracle Database": [
+  "oracle db"
+ ],
+ "SQL Server": [
+  "mssql",
+  "ms sql"
+ ],
+ "Azure SQL Managed Instance": [
+  "sqlmi",
+  "sql mi",
+  "sql managed instance"
+ ],
+ "SQLite": [],
+ "MariaDB": [],
+ "Snowflake": [],
+ "BigQuery": [],
+ "Redshift": [],
+ "Databricks": [],
+ "NoSQL": [],
+ "Relational databases": [
+  "relational database",
+  "rdbms"
+ ],
+ "Database design": [
+  "data modeling",
+  "data modelling",
+  "schema design"
+ ],
+ "Stored procedures": [],
+ "Kafka": [
+  "apache kafka"
+ ],
+ "RabbitMQ": [],
+ "SQS": [
+  "amazon sqs"
+ ],
+ "SNS": [],
+ "Kinesis": [],
+ "Pub/Sub": [],
+ "Message queues": [
+  "message queue",
+  "messaging queues"
+ ],
+ "Spark": [
+  "apache spark",
+  "pyspark"
+ ],
+ "Airflow": [
+  "apache airflow"
+ ],
+ "Hadoop": [],
+ "Flink": [],
+ "ETL": [
+  "elt"
+ ],
+ "Data pipelines": [
+  "data pipeline"
+ ],
+ "Data migration": [
+  "data migrations"
+ ],
+ "AWS": [
+  "amazon web services"
+ ],
+ "GCP": [
+  "google cloud",
+  "google cloud platform"
+ ],
+ "Azure": [
+  "microsoft azure"
+ ],
+ "Cloud": [
+  "cloud computing",
+  "cloud-native",
+  "cloud native"
+ ],
+ "Lambda": [
+  "aws lambda"
+ ],
+ "S3": [
+  "amazon s3"
+ ],
+ "EC2": [],
+ "ECS": [],
+ "EKS": [],
+ "AKS": [],
+ "GKE": [],
+ "Step Functions": [],
+ "API Gateway": [],
+ "CloudWatch": [],
+ "CloudFormation": [],
+ "IAM": [],
+ "VPC": [],
+ "Azure App Service": [
+  "azure app services"
+ ],
+ "Azure Functions": [],
+ "Azure Blob Storage": [
+  "blob storage",
+  "azure blob"
+ ],
+ "Azure AI Services": [
+  "azure ai",
+  "azure cognitive services"
+ ],
+ "Azure DevOps": [],
+ "Serverless": [],
+ "Docker": [],
+ "Containers": [
+  "containerization",
+  "containerized"
+ ],
+ "Kubernetes": [
+  "k8s"
+ ],
+ "OpenShift": [],
+ "Helm": [],
+ "Terraform": [],
+ "Infrastructure as code": [
+  "iac"
+ ],
+ "Ansible": [],
+ "Chef": [],
+ "Puppet": [],
+ "Pulumi": [],
+ "Jenkins": [],
+ "GitHub Actions": [],
+ "GitLab CI": [
+  "gitlab ci/cd"
+ ],
+ "Argo CD": [
+  "argocd"
+ ],
+ "GitOps": [],
+ "CI/CD": [
+  "ci cd",
+  "ci/cd pipelines",
+  "continuous integration",
+  "continuous delivery",
+  "continuous deployment"
+ ],
+ "Linux": [],
+ "Unix": [],
+ "Nginx": [],
+ "Git": [],
+ "GitHub": [],
+ "Bitbucket": [],
+ "Jira": [],
+ "Confluence": [],
+ "SonarQube": [],
+ "Observability": [],
+ "Monitoring": [],
+ "Logging": [],
+ "Distributed tracing": [
+  "tracing"
+ ],
+ "OpenTelemetry": [],
+ "Prometheus": [],
+ "Grafana": [],
+ "Datadog": [],
+ "New Relic": [],
+ "ELK": [
+  "elk stack"
+ ],
+ "Kibana": [],
+ "Splunk": [],
+ "SRE": [
+  "site reliability engineering",
+  "site reliability"
+ ],
+ "Incident management": [],
+ "On-call": [
+  "on call"
+ ],
+ "Networking": [],
+ "DNS": [],
+ "TCP/IP": [],
+ "HTTP": [],
+ "Load balancing": [
+  "load balancer",
+  "load balancers"
+ ],
+ "Service mesh": [],
+ "Istio": [],
+ "Vault": [],
+ "Unit testing": [
+  "unit tests",
+  "unit test"
+ ],
+ "Integration testing": [
+  "integration tests",
+  "integration test"
+ ],
+ "End-to-end testing": [
+  "e2e testing",
+  "e2e tests",
+  "end to end testing"
+ ],
+ "TDD": [
+  "test-driven development",
+  "test driven development"
+ ],
+ "JUnit": [],
+ "Mockito": [],
+ "TestNG": [],
+ "Jest": [],
+ "Pytest": [],
+ "Cypress": [],
+ "Playwright": [],
+ "Selenium": [],
+ "Cucumber": [],
+ "Postman": [],
+ "JMeter": [],
+ "Performance testing": [
+  "load testing"
+ ],
+ "System design": [],
+ "Distributed systems": [
+  "distributed system"
+ ],
+ "Scalability": [
+  "scalable"
+ ],
+ "High availability": [],
+ "Fault tolerance": [
+  "fault-tolerant",
+  "fault tolerant"
+ ],
+ "Data structures": [],
+ "Algorithms": [],
+ "Object-oriented programming": [
+  "oop",
+  "object oriented programming",
+  "object-oriented design",
+  "ood"
+ ],
+ "Design patterns": [],
+ "SOLID": [
+  "solid principles"
+ ],
+ "Clean code": [],
+ "Refactoring": [],
+ "API design": [],
+ "APIs": [
+  "api",
+  "api development"
+ ],
+ "Caching": [],
+ "Multithreading": [
+  "multi-threading",
+  "multithreaded"
+ ],
+ "Concurrency": [],
+ "Performance optimization": [
+  "performance tuning"
+ ],
+ "Security": [],
+ "Authentication": [],
+ "Agile": [],
+ "Scrum": [],
+ "Kanban": [],
+ "SDLC": [
+  "software development lifecycle",
+  "software development life cycle"
+ ],
+ "Code review": [
+  "code reviews"
+ ],
+ "Technical design": [
+  "technical designs"
+ ],
+ "Software architecture": [
+  "architecture"
+ ],
+ "Requirements analysis": [
+  "business requirements",
+  "requirements gathering"
+ ],
+ "Automation": [],
+ "Debugging": [],
+ "Troubleshooting": [],
+ "Root cause analysis": [
+  "rca"
+ ],
+ "Version control": [],
+ "Machine learning": [
+  "ml"
+ ],
+ "LLM": [
+  "llms",
+  "large language models",
+  "large language model"
+ ],
+ "Generative AI": [
+  "genai",
+  "gen ai"
+ ],
+ "AI-assisted development": [
+  "ai assisted development",
+  "ai-assisted coding"
+ ],
+ "GitHub Copilot": [
+  "copilot"
+ ],
+ "Prompt engineering": [],
+ "RAG": [
+  "retrieval augmented generation",
+  "retrieval-augmented generation"
+ ],
+ "Hugging Face": [
+  "huggingface"
+ ],
+ "PyTorch": [],
+ "TensorFlow": [],
+ "LangChain": [],
+ "OpenAI": [],
+ "Embeddings": [
+  "embedding"
+ ],
+ "Vector databases": [
+  "vector database",
+  "vector db"
+ ],
+ "NLP": [
+  "natural language processing"
+ ],
+ "MLOps": [],
+ "Pandas": [],
+ "NumPy": [],
+ "Agentic AI": [
+  "agentic",
+  "ai agents",
+  "agentic workflows"
+ ],
+ "Low latency": [
+  "low-latency"
+ ]
+}

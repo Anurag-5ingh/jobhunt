@@ -1,0 +1,1 @@
+# Extra private strings the privacy check must block (old addresses, family names, IDs), one per line.

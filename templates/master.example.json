@@ -1,0 +1,122 @@
+{
+  "name": "Alex Example",
+  "headline": "Software Engineer",
+  "summary": "",
+  "contact": {
+    "email": "alex@example.com",
+    "phone": "+91-9000000000",
+    "location": "",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/example"
+      },
+      {
+        "label": "Github",
+        "url": "https://github.com/example"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "Acme Corp",
+      "title": "Software Engineer",
+      "start": "Jan 2024",
+      "end": "Present",
+      "location": "",
+      "bullets": [
+        "Built **5** REST APIs in Spring Boot for the orders service, serving **2M+** requests a day with p99 latency under **150 ms** by adding Redis caching and query indexes.",
+        "Designed an event pipeline on Kafka that moved **40%** of synchronous calls to async processing, cutting checkout failures by **25%** during peak sales.",
+        "Migrated **3** services from EC2 to Kubernetes with Helm charts and GitHub Actions, reducing deploy time from **40** to **8** minutes per release.",
+        "Wrote JUnit and integration tests that raised coverage from **55%** to **85%**, catching regressions before release and halving production incidents.",
+        "Worked with product and QA in two-week sprints to ship features end to end, owning design docs, code reviews and on-call fixes for the team's services."
+      ]
+    },
+    {
+      "company": "Beta Labs",
+      "title": "Associate Software Engineer",
+      "start": "Jul 2022",
+      "end": "Dec 2023",
+      "location": "",
+      "bullets": [
+        "Developed Node.js and TypeScript microservices for the billing module, processing **100K+** invoices a month with **99.9%** accuracy.",
+        "Optimised PostgreSQL queries and added indexes that cut report generation time by **60%** for finance users.",
+        "Automated nightly data exports with Python scripts and AWS Lambda, saving **10+** hours of manual work every week.",
+        "Built React dashboards for support agents, reducing average ticket handling time by **20%** through better search and filters.",
+        "Fixed **50+** production bugs by tracing logs and metrics, and documented runbooks that new joiners use for on-call."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "SideProject",
+      "url": "https://github.com/example/sideproject",
+      "start": "Jan 2025",
+      "end": "Mar 2025",
+      "bullets": [
+        "Built a RAG assistant over **500+** internal docs with embeddings and a vector store, answering team questions with **85%** relevance in tests.",
+        "Served a Hugging Face model behind a FastAPI endpoint, keeping response time under **2** seconds for **50** concurrent users.",
+        "Automated ingestion of new docs with a GitHub Actions workflow, refreshing the index daily with **zero** manual steps."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "Java",
+        "TypeScript",
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "category": "Frameworks",
+      "items": [
+        "Spring Boot",
+        "Node.js",
+        "React"
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "Kafka",
+        "PostgreSQL",
+        "Redis",
+        "Git"
+      ]
+    },
+    {
+      "category": "Platforms",
+      "items": [
+        "AWS (Lambda, S3, EC2)",
+        "Linux",
+        "GitHub Actions"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Example Institute of Technology",
+      "degree": "B.Tech in Computer Science",
+      "start": "Aug 2018",
+      "end": "Jun 2022",
+      "location": "City"
+    }
+  ],
+  "achievements": [
+    "Winner, Example Hackathon 2023 (out of **200** teams)."
+  ],
+  "skills_bank": {
+    "_note": "Skills that are TRUE but not shown on the resume. Tailoring may pull extra keywords only from here.",
+    "items": []
+  },
+  "bold_terms": [
+    "Spring Boot",
+    "Kafka",
+    "Kubernetes"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "_doc": "Things only the user can do. Shown in the 'Action Needed' tab of Applications.xlsx (rebuilt on every mark / `jobhunt tracker`). Tests come from jobs marked 'assessment' automatically; add other items here and delete them when done.",
+  "items": []
+}

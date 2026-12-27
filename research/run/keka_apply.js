@@ -1,0 +1,11 @@
+async (page) => { const fs = require('fs'); const V = await page.evaluate(() => window.__kk);
+ await page.goto(V.url, {waitUntil: 'domcontentloaded', timeout: 60000}); await page.waitForTimeout(6000);
+ const b = page.locator('button:has-text("Apply"), a:has-text("Apply")').first(); if (await b.count()) { await b.click(); await page.waitForTimeout(5000); }
+ const f = page.locator('input[type=file]').first(); if (await f.count()) { await f.setInputFiles(V.pdf); await page.waitForTimeout(6000); }
+ const auto = eval(fs.readFileSync((globalThis.REPO || '.') + '/jobhunt/browser/autofill.gen.js', 'utf8')); const r = await auto(page);
+ const scan = await page.evaluate(() => __jh.scan().filter(f => f.kind !== 'hidden').map(f => [f.id, f.kind, (f.label||'').slice(0,90), (f.options||[]).slice(0,6).join('/'), f.required, (''+(f.value||'')).slice(0,40)].join(' ~ ')));
+ if (V.fill) { const fr = await page.evaluate(v => __jh.fill(v), V.fill); scan.push("FILLBAD " + JSON.stringify(fr.filter(x => !x.ok))); scan.push("NOW " + JSON.stringify(await page.evaluate(() => __jh.scan().filter(f => ["jh26","jh27","jh28","jh31","jh41","jh44","jh45"].includes(f.id)).map(f => f.id + "=" + f.value)))); }
+ const out = [page.url(), typeof r === 'string' ? r : JSON.stringify(r).slice(0,1200), ...scan];
+ if (V.submit) { const cap = page.locator('#captcha'); await cap.scrollIntoViewIfNeeded(); const img = page.locator('img[src*=aptcha], #captcha ~ img, img[id*=aptcha i], canvas').first(); await (await img.count() ? img : cap.locator('xpath=..')).screenshot({path: '/tmp/jh/captcha.png'}); let ans = ''; for (let i = 0; i < 90 && !ans; i++) { await page.waitForTimeout(2000); try { ans = fs.readFileSync('/tmp/jh/captcha.txt', 'utf8').trim(); } catch (e) {} } await cap.fill(ans); out.push('CAPTCHA ' + ans); const miss = await page.evaluate(() => __jh.missingRequired()); out.push('MISSING ' + JSON.stringify(miss));
+   if (!miss.length) { const ab = page.locator('button:has-text("Apply Now")').first(); out.push('btnDisabled ' + await ab.isDisabled()); await ab.click({timeout: 15000}); await page.waitForTimeout(10000); out.push('AFTER ' + page.url() + ' :: ' + (await page.locator('body').innerText()).replace(/\s+/g,' ').slice(0, 300)); } }
+ return out.join('\n'); }

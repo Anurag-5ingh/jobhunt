@@ -1,0 +1,2125 @@
+[
+  {
+    "name": "Amazon",
+    "source": "amazon",
+    "country": "IND",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Apple",
+    "source": "apple",
+    "location": "india-INDC",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "atlan",
+    "source": "ashby",
+    "token": "atlan",
+    "tags": []
+  },
+  {
+    "name": "Atlys",
+    "source": "ashby",
+    "token": "atlys",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "ClickHouse",
+    "source": "ashby",
+    "token": "clickhouse",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "cohere",
+    "source": "ashby",
+    "token": "cohere",
+    "tags": []
+  },
+  {
+    "name": "composio",
+    "source": "ashby",
+    "token": "composio",
+    "tags": []
+  },
+  {
+    "name": "Confluent",
+    "source": "ashby",
+    "token": "confluent",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "cursor",
+    "source": "ashby",
+    "token": "cursor",
+    "tags": []
+  },
+  {
+    "name": "decagon",
+    "source": "ashby",
+    "token": "decagon",
+    "tags": []
+  },
+  {
+    "name": "elevenlabs",
+    "source": "ashby",
+    "token": "elevenlabs",
+    "tags": []
+  },
+  {
+    "name": "harvey",
+    "source": "ashby",
+    "token": "harvey",
+    "tags": []
+  },
+  {
+    "name": "linear",
+    "source": "ashby",
+    "token": "linear",
+    "tags": []
+  },
+  {
+    "name": "modal",
+    "source": "ashby",
+    "token": "modal",
+    "tags": []
+  },
+  {
+    "name": "notion",
+    "source": "ashby",
+    "token": "notion",
+    "tags": []
+  },
+  {
+    "name": "openai",
+    "source": "ashby",
+    "token": "openai",
+    "tags": []
+  },
+  {
+    "name": "OpenGov",
+    "source": "ashby",
+    "token": "opengov",
+    "tags": [
+      "linkedin",
+      "product"
+    ]
+  },
+  {
+    "name": "perplexity",
+    "source": "ashby",
+    "token": "perplexity",
+    "tags": []
+  },
+  {
+    "name": "plaid",
+    "source": "ashby",
+    "token": "plaid",
+    "tags": []
+  },
+  {
+    "name": "posthog",
+    "source": "ashby",
+    "token": "posthog",
+    "tags": []
+  },
+  {
+    "name": "quora",
+    "source": "ashby",
+    "token": "quora",
+    "tags": []
+  },
+  {
+    "name": "ramp",
+    "source": "ashby",
+    "token": "ramp",
+    "tags": []
+  },
+  {
+    "name": "replit",
+    "source": "ashby",
+    "token": "replit",
+    "tags": []
+  },
+  {
+    "name": "runway",
+    "source": "ashby",
+    "token": "runway",
+    "tags": []
+  },
+  {
+    "name": "sarvam",
+    "source": "ashby",
+    "token": "sarvam",
+    "tags": []
+  },
+  {
+    "name": "sierra",
+    "source": "ashby",
+    "token": "sierra",
+    "tags": []
+  },
+  {
+    "name": "snowflake",
+    "source": "ashby",
+    "token": "snowflake",
+    "tags": []
+  },
+  {
+    "name": "supabase",
+    "source": "ashby",
+    "token": "supabase",
+    "tags": []
+  },
+  {
+    "name": "Tekion",
+    "source": "ashby",
+    "token": "tekion",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "UiPath",
+    "source": "ashby",
+    "token": "uipath",
+    "tags": [
+      "linkedin",
+      "product"
+    ]
+  },
+  {
+    "name": "writer",
+    "source": "ashby",
+    "token": "writer",
+    "tags": []
+  },
+  {
+    "name": "zapier",
+    "source": "ashby",
+    "token": "zapier",
+    "tags": []
+  },
+  {
+    "name": "Ericsson",
+    "source": "eightfold",
+    "host": "jobs.ericsson.com",
+    "domain": "ericsson.com",
+    "location": "India",
+    "tags": [
+      "naukri"
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "source": "eightfold",
+    "host": "apply.careers.microsoft.com",
+    "domain": "microsoft.com",
+    "location": "India",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Qualcomm",
+    "source": "eightfold",
+    "host": "careers.qualcomm.com",
+    "domain": "qualcomm.com",
+    "location": "India",
+    "tags": [
+      "bigtech",
+      "semis"
+    ]
+  },
+  {
+    "name": "Google",
+    "source": "google",
+    "location": "India",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Abnormal Security",
+    "source": "greenhouse",
+    "token": "abnormalsecurity",
+    "tags": [
+      "naukri",
+      "product",
+      "security"
+    ]
+  },
+  {
+    "name": "affirm",
+    "source": "greenhouse",
+    "token": "affirm",
+    "tags": []
+  },
+  {
+    "name": "agoda",
+    "source": "greenhouse",
+    "token": "agoda",
+    "tags": []
+  },
+  {
+    "name": "airbnb",
+    "source": "greenhouse",
+    "token": "airbnb",
+    "tags": []
+  },
+  {
+    "name": "anthropic",
+    "source": "greenhouse",
+    "token": "anthropic",
+    "tags": []
+  },
+  {
+    "name": "BitGo",
+    "source": "greenhouse",
+    "token": "bitgo",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "Bloomreach",
+    "source": "greenhouse",
+    "token": "bloomreach",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "brex",
+    "source": "greenhouse",
+    "token": "brex",
+    "tags": []
+  },
+  {
+    "name": "Capco",
+    "source": "greenhouse",
+    "token": "capco",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "cloudflare",
+    "source": "greenhouse",
+    "token": "cloudflare",
+    "tags": []
+  },
+  {
+    "name": "Cognite",
+    "source": "greenhouse",
+    "token": "cognite",
+    "tags": [
+      "linkedin",
+      "saas"
+    ]
+  },
+  {
+    "name": "coinbase",
+    "source": "greenhouse",
+    "token": "coinbase",
+    "tags": []
+  },
+  {
+    "name": "Commvault",
+    "source": "greenhouse",
+    "token": "commvault",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "Coupang",
+    "source": "greenhouse",
+    "token": "coupang",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "databricks",
+    "source": "greenhouse",
+    "token": "databricks",
+    "tags": []
+  },
+  {
+    "name": "datadog",
+    "source": "greenhouse",
+    "token": "datadog",
+    "tags": []
+  },
+  {
+    "name": "discord",
+    "source": "greenhouse",
+    "token": "discord",
+    "tags": []
+  },
+  {
+    "name": "DoorDash India",
+    "source": "greenhouse",
+    "token": "doordashindia",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "doordashusa",
+    "source": "greenhouse",
+    "token": "doordashusa",
+    "tags": []
+  },
+  {
+    "name": "dropbox",
+    "source": "greenhouse",
+    "token": "dropbox",
+    "tags": []
+  },
+  {
+    "name": "druva",
+    "source": "greenhouse",
+    "token": "druva",
+    "tags": []
+  },
+  {
+    "name": "elastic",
+    "source": "greenhouse",
+    "token": "elastic",
+    "tags": []
+  },
+  {
+    "name": "Fanatics",
+    "source": "greenhouse",
+    "token": "fanaticscommerce",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "figma",
+    "source": "greenhouse",
+    "token": "figma",
+    "tags": []
+  },
+  {
+    "name": "gitlab",
+    "source": "greenhouse",
+    "token": "gitlab",
+    "tags": []
+  },
+  {
+    "name": "Glance",
+    "source": "greenhouse",
+    "token": "glance",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "groww",
+    "source": "greenhouse",
+    "token": "groww",
+    "tags": []
+  },
+  {
+    "name": "harnessinc",
+    "source": "greenhouse",
+    "token": "harnessinc",
+    "tags": []
+  },
+  {
+    "name": "highradius",
+    "source": "greenhouse",
+    "token": "highradius",
+    "tags": []
+  },
+  {
+    "name": "IMC Trading",
+    "source": "greenhouse",
+    "token": "imc",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "inmobi",
+    "source": "greenhouse",
+    "token": "inmobi",
+    "tags": []
+  },
+  {
+    "name": "instacart",
+    "source": "greenhouse",
+    "token": "instacart",
+    "tags": []
+  },
+  {
+    "name": "lyft",
+    "source": "greenhouse",
+    "token": "lyft",
+    "tags": []
+  },
+  {
+    "name": "mongodb",
+    "source": "greenhouse",
+    "token": "mongodb",
+    "tags": []
+  },
+  {
+    "name": "Nasuni",
+    "source": "greenhouse",
+    "token": "nasuni",
+    "tags": [
+      "naukri"
+    ]
+  },
+  {
+    "name": "netskope",
+    "source": "greenhouse",
+    "token": "netskope",
+    "tags": []
+  },
+  {
+    "name": "newrelic",
+    "source": "greenhouse",
+    "token": "newrelic",
+    "tags": []
+  },
+  {
+    "name": "NiCE",
+    "source": "greenhouse",
+    "token": "nice",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Observe.AI",
+    "source": "greenhouse",
+    "token": "observeai",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "okta",
+    "source": "greenhouse",
+    "token": "okta",
+    "tags": []
+  },
+  {
+    "name": "PagerDuty",
+    "source": "greenhouse",
+    "token": "pagerduty",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "pinterest",
+    "source": "greenhouse",
+    "token": "pinterest",
+    "tags": []
+  },
+  {
+    "name": "project44",
+    "source": "greenhouse",
+    "token": "project44",
+    "tags": [
+      "linkedin",
+      "saas"
+    ]
+  },
+  {
+    "name": "Pure Storage",
+    "source": "greenhouse",
+    "token": "purestorage",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "purestorage",
+    "source": "greenhouse",
+    "token": "purestorage",
+    "tags": []
+  },
+  {
+    "name": "razorpaysoftwareprivatelimited",
+    "source": "greenhouse",
+    "token": "razorpaysoftwareprivatelimited",
+    "tags": []
+  },
+  {
+    "name": "reddit",
+    "source": "greenhouse",
+    "token": "reddit",
+    "tags": []
+  },
+  {
+    "name": "robinhood",
+    "source": "greenhouse",
+    "token": "robinhood",
+    "tags": []
+  },
+  {
+    "name": "rubrik",
+    "source": "greenhouse",
+    "token": "rubrik",
+    "tags": []
+  },
+  {
+    "name": "samsara",
+    "source": "greenhouse",
+    "token": "samsara",
+    "tags": []
+  },
+  {
+    "name": "scaleai",
+    "source": "greenhouse",
+    "token": "scaleai",
+    "tags": []
+  },
+  {
+    "name": "Sigmoid",
+    "source": "greenhouse",
+    "token": "sigmoid",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "slice",
+    "source": "greenhouse",
+    "token": "slice",
+    "tags": []
+  },
+  {
+    "name": "SmartBear",
+    "source": "greenhouse",
+    "token": "smartbear",
+    "tags": [
+      "product",
+      "devtools"
+    ]
+  },
+  {
+    "name": "SolarWinds",
+    "source": "greenhouse",
+    "token": "solarwinds",
+    "tags": [
+      "naukri"
+    ]
+  },
+  {
+    "name": "stripe",
+    "source": "greenhouse",
+    "token": "stripe",
+    "tags": []
+  },
+  {
+    "name": "Sumo Logic",
+    "source": "greenhouse",
+    "token": "sumologic",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "Thoughtworks",
+    "source": "greenhouse",
+    "token": "thoughtworks",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "toast",
+    "source": "greenhouse",
+    "token": "toast",
+    "tags": []
+  },
+  {
+    "name": "Truecaller",
+    "source": "greenhouse",
+    "token": "truecaller",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "Truveta",
+    "source": "greenhouse",
+    "token": "truveta",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "twilio",
+    "source": "greenhouse",
+    "token": "twilio",
+    "tags": []
+  },
+  {
+    "name": "YipitData",
+    "source": "greenhouse",
+    "token": "yipitdata",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "zscaler",
+    "source": "greenhouse",
+    "token": "zscaler",
+    "tags": []
+  },
+  {
+    "name": "Zuora",
+    "source": "greenhouse",
+    "token": "zuora",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "cred",
+    "source": "lever",
+    "token": "cred",
+    "tags": []
+  },
+  {
+    "name": "FamPay",
+    "source": "lever",
+    "token": "fampay",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "Hevo Data",
+    "source": "lever",
+    "token": "hevodata",
+    "tags": [
+      "naukri",
+      "startup"
+    ]
+  },
+  {
+    "name": "HighLevel",
+    "source": "lever",
+    "token": "gohighlevel",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "meesho",
+    "source": "lever",
+    "token": "meesho",
+    "tags": []
+  },
+  {
+    "name": "mindtickle",
+    "source": "lever",
+    "token": "mindtickle",
+    "tags": []
+  },
+  {
+    "name": "Nium",
+    "source": "lever",
+    "token": "nium",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "palantir",
+    "source": "lever",
+    "token": "palantir",
+    "tags": []
+  },
+  {
+    "name": "Paytm",
+    "source": "lever",
+    "token": "paytm",
+    "tags": [
+      "fintech",
+      "india"
+    ]
+  },
+  {
+    "name": "Pocket FM",
+    "source": "lever",
+    "token": "pocketfm",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "spotify",
+    "source": "lever",
+    "token": "spotify",
+    "tags": []
+  },
+  {
+    "name": "Spreetail",
+    "source": "lever",
+    "token": "spreetail",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Sprinto",
+    "source": "lever",
+    "token": "Sprinto",
+    "tags": [
+      "naukri"
+    ]
+  },
+  {
+    "name": "Toptal",
+    "source": "lever",
+    "token": "toptal",
+    "tags": [
+      "product",
+      "saas"
+    ]
+  },
+  {
+    "name": "Vendavo",
+    "source": "lever",
+    "token": "vendavo",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "Zeta",
+    "source": "lever",
+    "token": "zeta",
+    "tags": [
+      "fintech",
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Akamai",
+    "source": "oracle",
+    "host": "fa-extu-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "American Express",
+    "source": "oracle",
+    "host": "egug.fa.us2.oraclecloud.com",
+    "site": "CX_1",
+    "tags": [
+      "bigtech",
+      "fintech",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "DNV",
+    "source": "oracle",
+    "host": "ecyq.fa.em2.oraclecloud.com",
+    "site": "CX_1",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Emerson",
+    "source": "oracle",
+    "host": "hdjq.fa.us2.oraclecloud.com",
+    "site": "CX_1",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Goldman Sachs",
+    "source": "oracle",
+    "host": "hdpc.fa.us2.oraclecloud.com",
+    "site": "LateralHiring",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "JPMorgan",
+    "source": "oracle",
+    "host": "jpmc.fa.oraclecloud.com",
+    "site": "CX_1001",
+    "tags": [
+      "bigtech",
+      "finance"
+    ]
+  },
+  {
+    "name": "Kotak Mahindra Bank",
+    "source": "oracle",
+    "host": "hcbt.fa.em2.oraclecloud.com",
+    "site": "CX",
+    "tags": [
+      "bank",
+      "india"
+    ]
+  },
+  {
+    "name": "Oracle",
+    "source": "oracle",
+    "host": "eeho.fa.us2.oraclecloud.com",
+    "site": "jobsearch",
+    "tags": [
+      "mnc",
+      "user-named"
+    ]
+  },
+  {
+    "name": "WSP",
+    "source": "oracle",
+    "host": "emit.fa.ca3.oraclecloud.com",
+    "site": "CX_2001",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "AbhiBus",
+    "source": "smartrecruiters",
+    "token": "abhibus",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "BoschGroup",
+    "source": "smartrecruiters",
+    "token": "BoschGroup",
+    "tags": []
+  },
+  {
+    "name": "Experian",
+    "source": "smartrecruiters",
+    "token": "Experian",
+    "tags": []
+  },
+  {
+    "name": "Freshworks",
+    "source": "smartrecruiters",
+    "token": "Freshworks",
+    "tags": []
+  },
+  {
+    "name": "Informa",
+    "source": "smartrecruiters",
+    "token": "InformaGroupPlc",
+    "tags": [
+      "naukri",
+      "mnc"
+    ]
+  },
+  {
+    "name": "ixigo",
+    "source": "smartrecruiters",
+    "token": "ixigo",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "LinkedIn3",
+    "source": "smartrecruiters",
+    "token": "LinkedIn3",
+    "tags": []
+  },
+  {
+    "name": "NielsenIQ",
+    "source": "smartrecruiters",
+    "token": "NielsenIQ",
+    "tags": [
+      "indeed"
+    ]
+  },
+  {
+    "name": "PhonePe",
+    "source": "smartrecruiters",
+    "token": "PHONEPELIMITED",
+    "tags": [
+      "fintech"
+    ]
+  },
+  {
+    "name": "ServiceNow",
+    "source": "smartrecruiters",
+    "token": "ServiceNow",
+    "tags": []
+  },
+  {
+    "name": "Swiggy",
+    "source": "smartrecruiters",
+    "token": "swiggy",
+    "tags": [
+      "new",
+      "naukri-sweep"
+    ]
+  },
+  {
+    "name": "Ubisoft2",
+    "source": "smartrecruiters",
+    "token": "Ubisoft2",
+    "tags": []
+  },
+  {
+    "name": "WesternDigital",
+    "source": "smartrecruiters",
+    "token": "WesternDigital",
+    "tags": []
+  },
+  {
+    "name": "Wise",
+    "source": "smartrecruiters",
+    "token": "Wise",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "huggingface",
+    "source": "workable",
+    "token": "huggingface",
+    "tags": []
+  },
+  {
+    "name": "Abbott",
+    "source": "workday",
+    "host": "abbott.wd5.myworkdayjobs.com",
+    "tenant": "abbott",
+    "site": "abbottcareers",
+    "tags": [
+      "naukri"
+    ]
+  },
+  {
+    "name": "Accenture",
+    "source": "workday",
+    "host": "accenture.wd103.myworkdayjobs.com",
+    "tenant": "accenture",
+    "site": "AccentureCareers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Adobe",
+    "source": "workday",
+    "host": "adobe.wd5.myworkdayjobs.com",
+    "tenant": "adobe",
+    "site": "external_experienced",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "AnalogDevices",
+    "source": "workday",
+    "host": "analogdevices.wd1.myworkdayjobs.com",
+    "tenant": "analogdevices",
+    "site": "External",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "AppliedMaterials",
+    "source": "workday",
+    "host": "amat.wd1.myworkdayjobs.com",
+    "tenant": "amat",
+    "site": "External",
+    "tags": [
+      "bigtech",
+      "india"
+    ]
+  },
+  {
+    "name": "Autodesk",
+    "source": "workday",
+    "host": "autodesk.wd1.myworkdayjobs.com",
+    "tenant": "autodesk",
+    "site": "Ext",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "BankOfAmerica",
+    "source": "workday",
+    "host": "ghr.wd1.myworkdayjobs.com",
+    "tenant": "ghr",
+    "site": "lateral-us",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Barclays",
+    "source": "workday",
+    "host": "barclays.wd3.myworkdayjobs.com",
+    "tenant": "barclays",
+    "site": "External_Career_Site_Barclays",
+    "tags": [
+      "bank",
+      "india"
+    ]
+  },
+  {
+    "name": "BlackRock",
+    "source": "workday",
+    "host": "blackrock.wd1.myworkdayjobs.com",
+    "tenant": "blackrock",
+    "site": "BlackRock_Professional",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Broadcom",
+    "source": "workday",
+    "host": "broadcom.wd1.myworkdayjobs.com",
+    "tenant": "broadcom",
+    "site": "External_Career",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Broadridge",
+    "source": "workday",
+    "host": "broadridge.wd5.myworkdayjobs.com",
+    "tenant": "broadridge",
+    "site": "Careers",
+    "tags": [
+      "fintech",
+      "india"
+    ]
+  },
+  {
+    "name": "Cadence",
+    "source": "workday",
+    "host": "cadence.wd1.myworkdayjobs.com",
+    "tenant": "cadence",
+    "site": "External_Careers",
+    "tags": [
+      "bigtech",
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "CapitalOne",
+    "source": "workday",
+    "host": "capitalone.wd12.myworkdayjobs.com",
+    "tenant": "capitalone",
+    "site": "Capital_One",
+    "tags": [
+      "fintech",
+      "bank",
+      "india"
+    ]
+  },
+  {
+    "name": "Carelon Global Solutions",
+    "source": "workday",
+    "host": "elevancehealth.wd1.myworkdayjobs.com",
+    "tenant": "elevancehealth",
+    "site": "carelonglobal_in",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Caterpillar",
+    "source": "workday",
+    "host": "cat.wd5.myworkdayjobs.com",
+    "tenant": "cat",
+    "site": "CaterpillarCareers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Chevron",
+    "source": "workday",
+    "host": "chevron.wd5.myworkdayjobs.com",
+    "tenant": "chevron",
+    "site": "jobs",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Ciena",
+    "source": "workday",
+    "host": "ciena.wd5.myworkdayjobs.com",
+    "tenant": "ciena",
+    "site": "Careers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Cisco",
+    "source": "workday",
+    "host": "cisco.wd5.myworkdayjobs.com",
+    "tenant": "cisco",
+    "site": "Cisco_Careers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Citi",
+    "source": "workday",
+    "host": "citi.wd5.myworkdayjobs.com",
+    "tenant": "citi",
+    "site": "2",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Clearwater Analytics",
+    "source": "workday",
+    "host": "clearwateranalytics.wd1.myworkdayjobs.com",
+    "tenant": "clearwateranalytics",
+    "site": "Clearwater_Analytics_Careers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "CrowdStrike",
+    "source": "workday",
+    "host": "crowdstrike.wd5.myworkdayjobs.com",
+    "tenant": "crowdstrike",
+    "site": "crowdstrikecareers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "DBS",
+    "source": "workday",
+    "host": "dbs.wd3.myworkdayjobs.com",
+    "tenant": "dbs",
+    "site": "DBS_Careers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "DeutscheBank",
+    "source": "workday",
+    "host": "db.wd3.myworkdayjobs.com",
+    "tenant": "db",
+    "site": "DBWebsite",
+    "tags": [
+      "bank",
+      "india"
+    ]
+  },
+  {
+    "name": "Disney",
+    "source": "workday",
+    "host": "disney.wd5.myworkdayjobs.com",
+    "tenant": "disney",
+    "site": "disneycareer",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Duck Creek",
+    "source": "workday",
+    "host": "duckcreek.wd1.myworkdayjobs.com",
+    "tenant": "duckcreek",
+    "site": "duckcreekcareers",
+    "tags": [
+      "new",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "eBay",
+    "source": "workday",
+    "host": "ebay.wd5.myworkdayjobs.com",
+    "tenant": "ebay",
+    "site": "apply",
+    "tags": [
+      "bigtech",
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Equifax",
+    "source": "workday",
+    "host": "equifax.wd5.myworkdayjobs.com",
+    "tenant": "equifax",
+    "site": "External",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "Equinix",
+    "source": "workday",
+    "host": "equinix.wd1.myworkdayjobs.com",
+    "tenant": "equinix",
+    "site": "External",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Expedia",
+    "source": "workday",
+    "host": "expedia.wd108.myworkdayjobs.com",
+    "tenant": "expedia",
+    "site": "search",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "FactSet",
+    "source": "workday",
+    "host": "factset.wd108.myworkdayjobs.com",
+    "tenant": "factset",
+    "site": "FactSetCareers",
+    "tags": [
+      "fintech",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Fidelity",
+    "source": "workday",
+    "host": "fmr.wd1.myworkdayjobs.com",
+    "tenant": "fmr",
+    "site": "FidelityCareers",
+    "tags": [
+      "fintech",
+      "india"
+    ]
+  },
+  {
+    "name": "Fidelity International",
+    "source": "workday",
+    "host": "fil.wd3.myworkdayjobs.com",
+    "tenant": "fil",
+    "site": "001",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "FIS",
+    "source": "workday",
+    "host": "fis.wd5.myworkdayjobs.com",
+    "tenant": "fis",
+    "site": "SearchJobs",
+    "tags": [
+      "fintech",
+      "india"
+    ]
+  },
+  {
+    "name": "Fiserv",
+    "source": "workday",
+    "host": "fiserv.wd5.myworkdayjobs.com",
+    "tenant": "fiserv",
+    "site": "EXT",
+    "tags": [
+      "fintech",
+      "india"
+    ]
+  },
+  {
+    "name": "Franklin Templeton",
+    "source": "workday",
+    "host": "franklintempleton.wd5.myworkdayjobs.com",
+    "tenant": "franklintempleton",
+    "site": "Primary-External-1",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "Gartner",
+    "source": "workday",
+    "host": "gartner.wd5.myworkdayjobs.com",
+    "tenant": "gartner",
+    "site": "EXT",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "GEHealthcare",
+    "source": "workday",
+    "host": "gehc.wd5.myworkdayjobs.com",
+    "tenant": "gehc",
+    "site": "GEHC_ExternalSite",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "GeneralMotors",
+    "source": "workday",
+    "host": "generalmotors.wd5.myworkdayjobs.com",
+    "tenant": "generalmotors",
+    "site": "Careers_GM",
+    "tags": [
+      "bigtech",
+      "india"
+    ]
+  },
+  {
+    "name": "Guidewire",
+    "source": "workday",
+    "host": "guidewire.wd5.myworkdayjobs.com",
+    "tenant": "guidewire",
+    "site": "external",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Hitachi",
+    "source": "workday",
+    "host": "hitachi.wd1.myworkdayjobs.com",
+    "tenant": "hitachi",
+    "site": "hitachi",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "HP",
+    "source": "workday",
+    "host": "hp.wd5.myworkdayjobs.com",
+    "tenant": "hp",
+    "site": "ExternalCareerSite",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "HPE",
+    "source": "workday",
+    "host": "hpe.wd5.myworkdayjobs.com",
+    "tenant": "hpe",
+    "site": "Jobsathpe",
+    "tags": []
+  },
+  {
+    "name": "Intel",
+    "source": "workday",
+    "host": "intel.wd1.myworkdayjobs.com",
+    "tenant": "intel",
+    "site": "External",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Invesco",
+    "source": "workday",
+    "host": "invesco.wd1.myworkdayjobs.com",
+    "tenant": "invesco",
+    "site": "IVZ",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "Itron",
+    "source": "workday",
+    "host": "itron.wd5.myworkdayjobs.com",
+    "tenant": "itron",
+    "site": "Itron",
+    "tags": [
+      "naukri"
+    ]
+  },
+  {
+    "name": "JioStar",
+    "source": "workday",
+    "host": "jiostar.wd102.myworkdayjobs.com",
+    "tenant": "jiostar",
+    "site": "JioStar",
+    "tags": [
+      "naukri",
+      "product"
+    ]
+  },
+  {
+    "name": "JLL",
+    "source": "workday",
+    "host": "jll.wd1.myworkdayjobs.com",
+    "tenant": "jll",
+    "site": "jllcareers",
+    "tags": [
+      "naukri",
+      "mnc"
+    ]
+  },
+  {
+    "name": "KLA",
+    "source": "workday",
+    "host": "kla.wd1.myworkdayjobs.com",
+    "tenant": "kla",
+    "site": "Search",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Light & Wonder",
+    "source": "workday",
+    "host": "lnw.wd5.myworkdayjobs.com",
+    "tenant": "lnw",
+    "site": "LightWonderExternalCareers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Lowes",
+    "source": "workday",
+    "host": "lowes.wd5.myworkdayjobs.com",
+    "tenant": "lowes",
+    "site": "LWS_External_CS",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "LPL Financial",
+    "source": "workday",
+    "host": "lplfinancial.wd1.myworkdayjobs.com",
+    "tenant": "lplfinancial",
+    "site": "India_Ext",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Mastercard",
+    "source": "workday",
+    "host": "mastercard.wd1.myworkdayjobs.com",
+    "tenant": "mastercard",
+    "site": "CorporateCareers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "McAfee",
+    "source": "workday",
+    "host": "mcafee.wd1.myworkdayjobs.com",
+    "tenant": "mcafee",
+    "site": "External",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "Medtronic",
+    "source": "workday",
+    "host": "medtronic.wd1.myworkdayjobs.com",
+    "tenant": "medtronic",
+    "site": "MedtronicCareers",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Michelin",
+    "source": "workday",
+    "host": "michelinhr.wd3.myworkdayjobs.com",
+    "tenant": "michelinhr",
+    "site": "Michelin",
+    "tags": [
+      "new",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Micron",
+    "source": "workday",
+    "host": "micron.wd1.myworkdayjobs.com",
+    "tenant": "micron",
+    "site": "External",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "MorganStanley",
+    "source": "workday",
+    "host": "ms.wd5.myworkdayjobs.com",
+    "tenant": "ms",
+    "site": "External",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Morningstar",
+    "source": "workday",
+    "host": "morningstar.wd5.myworkdayjobs.com",
+    "tenant": "morningstar",
+    "site": "Americas",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "Motorola",
+    "source": "workday",
+    "host": "motorolasolutions.wd5.myworkdayjobs.com",
+    "tenant": "motorolasolutions",
+    "site": "Careers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "MSD",
+    "source": "workday",
+    "host": "msd.wd5.myworkdayjobs.com",
+    "tenant": "msd",
+    "site": "SearchJobs",
+    "tags": [
+      "linkedin",
+      "pharma"
+    ]
+  },
+  {
+    "name": "Nasdaq",
+    "source": "workday",
+    "host": "nasdaq.wd1.myworkdayjobs.com",
+    "tenant": "nasdaq",
+    "site": "Global_External_Site",
+    "tags": [
+      "fintech",
+      "india"
+    ]
+  },
+  {
+    "name": "NatWest",
+    "source": "workday",
+    "host": "rbs.wd3.myworkdayjobs.com",
+    "tenant": "rbs",
+    "site": "RBS",
+    "tags": [
+      "bank",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Nike",
+    "source": "workday",
+    "host": "nike.wd1.myworkdayjobs.com",
+    "tenant": "nike",
+    "site": "nke",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "NorthernTrust",
+    "source": "workday",
+    "host": "ntrs.wd1.myworkdayjobs.com",
+    "tenant": "ntrs",
+    "site": "northerntrust",
+    "tags": [
+      "bank",
+      "india"
+    ]
+  },
+  {
+    "name": "NVIDIA",
+    "source": "workday",
+    "host": "nvidia.wd5.myworkdayjobs.com",
+    "tenant": "nvidia",
+    "site": "NVIDIAExternalCareerSite",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Palo Alto Networks",
+    "source": "workday",
+    "host": "paloaltonetworks.wd5.myworkdayjobs.com",
+    "tenant": "paloaltonetworks",
+    "site": "panwexternalcareers",
+    "tags": [
+      "security",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "PayPal",
+    "source": "workday",
+    "host": "paypal.wd1.myworkdayjobs.com",
+    "tenant": "paypal",
+    "site": "jobs",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Philips",
+    "source": "workday",
+    "host": "philips.wd3.myworkdayjobs.com",
+    "tenant": "philips",
+    "site": "jobs-and-careers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Postman",
+    "source": "workday",
+    "host": "postman.wd108.myworkdayjobs.com",
+    "tenant": "postman",
+    "site": "careers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "PUMA",
+    "source": "workday",
+    "host": "puma.wd502.myworkdayjobs.com",
+    "tenant": "puma",
+    "site": "Jobs_at_Puma",
+    "tags": [
+      "new",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "PwC",
+    "source": "workday",
+    "host": "pwc.wd3.myworkdayjobs.com",
+    "tenant": "pwc",
+    "site": "Global_Experienced_Careers",
+    "tags": [
+      "india"
+    ]
+  },
+  {
+    "name": "Rakuten",
+    "source": "workday",
+    "host": "rakuten.wd1.myworkdayjobs.com",
+    "tenant": "rakuten",
+    "site": "RakutenInc",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "ReliaQuest",
+    "source": "workday",
+    "host": "reliaquest.wd5.myworkdayjobs.com",
+    "tenant": "reliaquest",
+    "site": "ReliaQuest_Careers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Rockwell Automation",
+    "source": "workday",
+    "host": "rockwellautomation.wd1.myworkdayjobs.com",
+    "tenant": "rockwellautomation",
+    "site": "External_Rockwell_Automation",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "S&P Global",
+    "source": "workday",
+    "host": "spgi.wd5.myworkdayjobs.com",
+    "tenant": "spgi",
+    "site": "SPGI_Careers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Sabre",
+    "source": "workday",
+    "host": "sabre.wd1.myworkdayjobs.com",
+    "tenant": "sabre",
+    "site": "SabreJobs",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Salesforce",
+    "source": "workday",
+    "host": "salesforce.wd12.myworkdayjobs.com",
+    "tenant": "salesforce",
+    "site": "External_Career_Site",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Sony",
+    "source": "workday",
+    "host": "sonyglobal.wd1.myworkdayjobs.com",
+    "tenant": "sonyglobal",
+    "site": "SonyGlobalCareers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "SPGlobal",
+    "source": "workday",
+    "host": "spgi.wd5.myworkdayjobs.com",
+    "tenant": "spgi",
+    "site": "SPGI_Careers",
+    "tags": [
+      "fintech",
+      "india"
+    ]
+  },
+  {
+    "name": "StateStreet",
+    "source": "workday",
+    "host": "statestreet.wd1.myworkdayjobs.com",
+    "tenant": "statestreet",
+    "site": "Global",
+    "tags": [
+      "bank",
+      "india"
+    ]
+  },
+  {
+    "name": "Stryker",
+    "source": "workday",
+    "host": "stryker.wd1.myworkdayjobs.com",
+    "tenant": "stryker",
+    "site": "StrykerCareers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Synchrony",
+    "source": "workday",
+    "host": "synchronyfinancial.wd5.myworkdayjobs.com",
+    "tenant": "synchronyfinancial",
+    "site": "careers",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Target",
+    "source": "workday",
+    "host": "target.wd5.myworkdayjobs.com",
+    "tenant": "target",
+    "site": "targetcareers",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "The Hartford",
+    "source": "workday",
+    "host": "thehartford.wd5.myworkdayjobs.com",
+    "tenant": "thehartford",
+    "site": "Careers_External",
+    "tags": [
+      "linkedin",
+      "insurance"
+    ]
+  },
+  {
+    "name": "ThermoFisher",
+    "source": "workday",
+    "host": "thermofisher.wd5.myworkdayjobs.com",
+    "tenant": "thermofisher",
+    "site": "ThermoFisherCareers",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Thomson Reuters",
+    "source": "workday",
+    "host": "thomsonreuters.wd5.myworkdayjobs.com",
+    "tenant": "thomsonreuters",
+    "site": "External_Career_Site",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "ThomsonReuters",
+    "source": "workday",
+    "host": "thomsonreuters.wd5.myworkdayjobs.com",
+    "tenant": "thomsonreuters",
+    "site": "External_Career_Site",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "TMobile",
+    "source": "workday",
+    "host": "tmobile.wd1.myworkdayjobs.com",
+    "tenant": "tmobile",
+    "site": "External",
+    "tags": [
+      "bigtech",
+      "india"
+    ]
+  },
+  {
+    "name": "Toppan Merrill",
+    "source": "workday",
+    "host": "toppanmerrill.wd5.myworkdayjobs.com",
+    "tenant": "toppanmerrill",
+    "site": "Toppan_Merrill",
+    "tags": [
+      "naukri"
+    ]
+  },
+  {
+    "name": "TransUnion",
+    "source": "workday",
+    "host": "transunion.wd5.myworkdayjobs.com",
+    "tenant": "transunion",
+    "site": "TransUnion",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "TSYS",
+    "source": "workday",
+    "host": "tsys.wd1.myworkdayjobs.com",
+    "tenant": "tsys",
+    "site": "TSYS",
+    "tags": [
+      "payments",
+      "naukri"
+    ]
+  },
+  {
+    "name": "Unilever",
+    "source": "workday",
+    "host": "unilever.wd3.myworkdayjobs.com",
+    "tenant": "unilever",
+    "site": "Unilever_Experienced_Professionals",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Vanguard",
+    "source": "workday",
+    "host": "vanguard.wd5.myworkdayjobs.com",
+    "tenant": "vanguard",
+    "site": "vanguard_external",
+    "tags": [
+      "fintech",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Verizon",
+    "source": "workday",
+    "host": "verizon.wd12.myworkdayjobs.com",
+    "tenant": "verizon",
+    "site": "verizon-careers",
+    "tags": [
+      "bigtech",
+      "india"
+    ]
+  },
+  {
+    "name": "Visa",
+    "source": "workday",
+    "host": "visa.wd5.myworkdayjobs.com",
+    "tenant": "visa",
+    "site": "Visa",
+    "tags": [
+      "linkedin",
+      "mnc"
+    ]
+  },
+  {
+    "name": "Walmart",
+    "source": "workday",
+    "host": "walmart.wd504.myworkdayjobs.com",
+    "tenant": "walmart",
+    "site": "WalmartExternal",
+    "tags": [
+      "bigtech",
+      "linkedin"
+    ]
+  },
+  {
+    "name": "Warner Bros Discovery",
+    "source": "workday",
+    "host": "warnerbros.wd5.myworkdayjobs.com",
+    "tenant": "warnerbros",
+    "site": "global",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "WarnerBrosDiscovery",
+    "source": "workday",
+    "host": "warnerbros.wd5.myworkdayjobs.com",
+    "tenant": "warnerbros",
+    "site": "global",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "WEX",
+    "source": "workday",
+    "host": "wexinc.wd5.myworkdayjobs.com",
+    "tenant": "wexinc",
+    "site": "WEXInc",
+    "tags": [
+      "linkedin"
+    ]
+  },
+  {
+    "name": "WoltersKluwer",
+    "source": "workday",
+    "host": "wk.wd3.myworkdayjobs.com",
+    "tenant": "wk",
+    "site": "External",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Workday",
+    "source": "workday",
+    "host": "workday.wd5.myworkdayjobs.com",
+    "tenant": "workday",
+    "site": "Workday",
+    "tags": [
+      "bigtech"
+    ]
+  },
+  {
+    "name": "Yahoo",
+    "source": "workday",
+    "host": "ouryahoo.wd5.myworkdayjobs.com",
+    "tenant": "ouryahoo",
+    "site": "careers",
+    "tags": [
+      "product",
+      "india"
+    ]
+  },
+  {
+    "name": "Zoetis",
+    "source": "workday",
+    "host": "zoetis.wd5.myworkdayjobs.com",
+    "tenant": "zoetis",
+    "site": "zoetis",
+    "tags": [
+      "mnc",
+      "gcc"
+    ]
+  },
+  {
+    "name": "Zoom",
+    "source": "workday",
+    "host": "zoom.wd5.myworkdayjobs.com",
+    "tenant": "zoom",
+    "site": "Zoom",
+    "tags": [
+      "bigtech"
+    ]
+  }
+]

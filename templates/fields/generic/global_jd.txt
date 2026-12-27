@@ -1,0 +1,2 @@
+<Target role title>
+Global benchmark JD: paste the requirements that appear in most real JDs for your target role (build it from 20+ JDs). `python3 -m jobhunt ats resume/master` scores the base resume against it.

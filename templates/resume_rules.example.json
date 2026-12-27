@@ -1,0 +1,20 @@
+{
+  "_doc": "Resume rules checked by `jobhunt render/compose` (copied to data/resume_rules.json by init; edit freely).",
+  "exp_bullets": 5,
+  "proj_bullets": 3,
+  "projects": [
+    "SideProject"
+  ],
+  "_projects_note": "the only project(s) allowed on the resume, by name (must match master.json projects)",
+  "exp_metrics": 4,
+  "proj_metrics": 3,
+  "_metrics_note": "bullets that must contain a number: per job (of exp_bullets) and per project",
+  "max_unbacked": 4,
+  "_max_unbacked_note": "JD tools allowed in Skills that no bullet backs",
+  "lead_verbs": {},
+  "_lead_verbs_note": "optional {job key (first word of the company): [verbs]}: that job's bullets must start with one of these",
+  "cutover": {},
+  "_cutover_note": "optional {job key: unix time}: ignore that job's bullet variants from resumes older than this (after a rewrite)",
+  "core_skills": {},
+  "_core_skills_note": "optional {Skills line: [items]} kept when the JD doesn't name them; default = first 5 items of each master.json line"
+}

@@ -1,0 +1,100 @@
+{
+  "Accounts Payable": [
+    "AP"
+  ],
+  "Accounts Receivable": [
+    "AR"
+  ],
+  "General Ledger": [
+    "GL"
+  ],
+  "Bank Reconciliation": [
+    "reconciliation",
+    "reconciliations"
+  ],
+  "Month-end Close": [
+    "month end closing",
+    "month-end closing"
+  ],
+  "Financial Reporting": [],
+  "MIS Reporting": [
+    "MIS"
+  ],
+  "Budgeting": [],
+  "Forecasting": [],
+  "Variance Analysis": [],
+  "Fixed Assets": [],
+  "Payroll": [],
+  "Audit": [
+    "statutory audit",
+    "internal audit"
+  ],
+  "Costing": [
+    "cost accounting"
+  ],
+  "Accruals": [],
+  "Intercompany": [],
+  "GST": [
+    "goods and services tax"
+  ],
+  "TDS": [
+    "tax deducted at source"
+  ],
+  "Income Tax": [],
+  "GST Returns": [
+    "GSTR"
+  ],
+  "Ind AS": [],
+  "IFRS": [],
+  "US GAAP": [
+    "GAAP"
+  ],
+  "Transfer Pricing": [],
+  "ROC Compliance": [
+    "ROC"
+  ],
+  "Companies Act": [],
+  "Tally": [
+    "Tally ERP",
+    "TallyPrime"
+  ],
+  "SAP FICO": [
+    "SAP FI",
+    "SAP"
+  ],
+  "Oracle Financials": [
+    "Oracle EBS"
+  ],
+  "QuickBooks": [],
+  "Zoho Books": [],
+  "Xero": [],
+  "NetSuite": [],
+  "Microsoft Dynamics": [
+    "Dynamics 365"
+  ],
+  "Excel": [
+    "MS Excel",
+    "Microsoft Excel",
+    "Advanced Excel"
+  ],
+  "VLOOKUP": [],
+  "Pivot Tables": [
+    "pivot table"
+  ],
+  "Power BI": [],
+  "Power Query": [],
+  "CA": [
+    "Chartered Accountant"
+  ],
+  "CMA": [],
+  "ACCA": [],
+  "CPA": [],
+  "CFA": [],
+  "M.Com": [
+    "MCom"
+  ],
+  "B.Com": [
+    "BCom"
+  ],
+  "MBA Finance": []
+}
