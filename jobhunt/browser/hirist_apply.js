@@ -42,6 +42,7 @@ async (page) => {
       else if (/relocat/i.test(q)) a = 'yes';  // Reflion 2026-12-19: 'residing in Mumbai or willing to relocate' was answered no
       else if (/current(ly)? (living|located|based|resid)|living in|located in|reside/i.test(q)) a = ME.city && q.toLowerCase().includes(ME.city.toLowerCase()) ? 'yes' : 'no';
       else if (/relocat|willing|comfortable|open to|okay|ok with|work from office|onsite|on-site|hybrid/i.test(q)) a = 'yes';
+      else if (/current.*expected|expected.*current/i.test(q) && /ctc|salary|compensation|package/i.test(q)) a = 'Current ' + ME.current_ctc + ' LPA, Expected ' + expected + ' LPA';  // Loylogic 2026-12-27 got only the current CTC
       else if (/current.*(ctc|salary|compensation)/i.test(q)) a = /lpa|e\.g\., \d+\)/i.test(q) ? String(ME.current_ctc) : ME.current_ctc + ' LPA';
       else if (/expect.*(ctc|salary|compensation)|(ctc|salary|compensation).*expect/i.test(q)) a = /lpa|e\.g\., \d+\)/i.test(q) ? expected : expected + ' LPA';
       else if (/college|university|institute|alma mater/i.test(q) && !/^(do|did|are|have)\b/i.test(q)) a = ME.school || '';  // 2026-11-27 Xneeti
