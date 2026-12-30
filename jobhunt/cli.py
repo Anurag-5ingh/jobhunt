@@ -227,11 +227,13 @@ def cmd_compose(a):
     from pathlib import Path
     from .bank import compose
     from .tailor import create
-    if Path(a.ref).is_dir():
-        d = Path(a.ref)
-    elif a.jd_file:
+    if a.jd_file:
         from .tailor import create_custom
-        d = create_custom(a.ref, Path(a.jd_file).read_text(), a.company, a.title, a.location or "")
+        d = create_custom(a.ref or "", Path(a.jd_file).read_text(), a.company, a.title, a.location or "")
+    elif not a.ref:
+        raise SystemExit("compose needs a job uid, job URL or workspace, or --jd-file with --company and --title")
+    elif Path(a.ref).is_dir():
+        d = Path(a.ref)
     else:
         d = create(a.ref)
     if "applied" in d.resolve().parts:
@@ -444,7 +446,7 @@ def main(argv=None):
     tl.set_defaults(func=cmd_tailor)
 
     co = sub.add_parser("compose", help="tailor automatically: pick bank bullets + JD skills, render, check (uid, URL or workspace)")
-    co.add_argument("ref")
+    co.add_argument("ref", nargs="?", default="", help="job uid, job URL or workspace (with --jd-file: the job URL, optional)")
     co.add_argument("--jd-file", help="custom careers site (no adapter): JD text file; needs --company and --title")
     co.add_argument("--company"); co.add_argument("--title"); co.add_argument("--location")
     co.set_defaults(func=cmd_compose)

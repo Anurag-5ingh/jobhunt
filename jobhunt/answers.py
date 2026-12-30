@@ -53,7 +53,7 @@ def expected_ctc_lpa(a: dict, company: str = "") -> tuple:
 
 def _standard(a: dict, company: str):
     p, w, e, el, eeo = a["personal"], a["work"], a["education"], a["eligibility"], a["eeo"]
-    ctc, why = expected_ctc_lpa(a, company)
+    ctc, _why = expected_ctc_lpa(a, company)  # _why: which rule chose it (shown by applypack, never typed into a form)
     from .profile import me
     mine = {c.split()[0].lower() for c in me().get("employers", []) if c}  # employers on the resume (legal answer: truthful)
     prev = "Yes" if company and company.split()[0].lower() in mine else "No"
@@ -64,7 +64,7 @@ def _standard(a: dict, company: str):
     start = "Immediately (0 days notice); any date from today" if nd == 0 else f"After my {nd}-day notice period"
     return [
         (r"notice period|how soon can you (join|start)|when can you (join|start)|joining time", notice, "notice"),
-        (r"(expected|desired) (ctc|salary|compensation|pay)|salary expectation", f"{ctc} LPA ({ctc * 100000} INR/year); {why}", "expected_ctc"),
+        (r"(expected|desired) (ctc|salary|compensation|pay)|salary expectation", f"{ctc} LPA ({ctc * 100000} INR/year)", "expected_ctc"),
         (r"current (ctc|salary|compensation)|current annual|present salary", f"{w['current_ctc_lpa']} LPA ({int(w['current_ctc_lpa'] * 100000)} INR/year)", "current_ctc"),
         (r"^(do|have) you (have )?(any |an )?(prior |hands[- ]on |working )?(experience|exposure|knowledge) (in|with|on|of)\b", "Yes", "skill_yesno"),
         # per-skill years (user, 2026-11-23: answer what the recruiter wants): whole numbers, never 0; at least 3, raised to
