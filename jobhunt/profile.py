@@ -53,11 +53,23 @@ def me() -> dict:
         "years": w.get("total_experience_years", ""),
         "current_company": w.get("current_company", ""), "current_title": w.get("current_title", ""),
         "current_ctc": w.get("current_ctc_lpa", ""), "expected_ctc": w.get("expected_ctc_lpa", ""),
-        "expected_ctc_big": exp_rule.get("big_tech") if isinstance(exp_rule, dict) else "",
+        "expected_ctc_big": w.get("expected_ctc_big_lpa") or (exp_rule.get("big_tech") if isinstance(exp_rule, dict) else ""),
         "salary_unit": a.get("salary_unit", "LPA"),
         "notice_days": w.get("notice_period_days", 0),
         "product_company": w.get("product_company", True),
         "relocate": w.get("willing_to_relocate", True),
+        "onsite_ok": w.get("open_to_hybrid_onsite", True),
+        # answers.json screening + eligibility, used by the browser scripts (never hardcode these in a script)
+        "screening_style": (a.get("screening") or {}).get("style", "pass"),
+        "min_skill_years": (a.get("screening") or {}).get("min_skill_years") or w.get("total_experience_years") or 1,
+        "authorized": (a.get("eligibility") or {}).get("authorized_to_work_in_india", (a.get("eligibility") or {}).get("authorized_to_work", True)),
+        "needs_sponsorship": (a.get("eligibility") or {}).get("requires_visa_sponsorship", False),
+        "holds_passport": (a.get("eligibility") or {}).get("holds_passport", True),
+        "nationality": pe.get("nationality", ""),
+        "gender": pe.get("gender", ""), "pronouns": pe.get("pronouns", ""),
+        "eeo": a.get("eeo", {}),
+        "field_avoid": ed.get("field_of_study_avoid", ""),
+        "field_search": ed.get("field_of_study_search") or [x for x in (ed.get("major", ""), "Computer Science") if x],
         "preferred_locations": w.get("preferred_locations", []),
         "degree": ed.get("degree", ""), "major": ed.get("major", ""), "school": ed.get("school", ""),
         "grad_year": str(ed.get("graduation_year") or ""),
@@ -128,7 +140,7 @@ def private_strings() -> list[str]:
             d["linkedin"], d["github"], d["portfolio"], d["coding_profile"], d["school"]}
     vals |= set(d["links"]) | set(d["project_urls"])
     pe = a.get("personal", {})
-    vals |= {str(pe.get("date_of_birth") or ""), d["perm_line1"], d["perm_postal"], d["perm_address"], d["dob_mmddyyyy"],
+    vals |= {str(pe.get("date_of_birth") or ""), d["perm_line1"], d["perm_postal"], d["perm_address"], d["perm_city"], d["dob_mmddyyyy"],
              _dob(pe.get("date_of_birth"), "%d/%m/%Y"), _dob(pe.get("date_of_birth"), "%d%m%Y"), _dob(pe.get("date_of_birth"), "%m/%d/%Y")}
     for k in ("still_needed",):
         for v in (a.get(k) or {}).values():

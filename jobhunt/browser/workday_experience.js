@@ -78,9 +78,9 @@ async (page) => {
     if (await fos.count()) {
       // some tenants ignore the search text and list the first 100 alphabetically: only take a matching option
       let done = false;
-      // user, 2026-11-24: Electronics if listed, else Information Technology, else Computer Science (never Electro-mechanical/Electrical)
-      const OK = /electronic|information tech|computer sci/i, BAD = /mechanical|electrical/i;
-      for (const q of [ed.field_search, 'Electronics and Communication', 'Information Technology', 'Computer Science']) {
+      // order from answers.json education.field_of_study_search; options matching autofill_wrong-style terms are avoided
+      const OK = new RegExp(((typeof ME !== 'undefined' && ME.field_search) || ['Computer Science']).map(x => String(x).split(' ')[0]).join('|') || 'computer', 'i'), BAD = new RegExp((typeof ME !== 'undefined' && ME.field_avoid) || '(?!x)x', 'i');
+      for (const q of [ed.field_search, ...((typeof ME !== 'undefined' && ME.field_search) || ['Computer Science'])].filter(Boolean)) {  // answers.json education.field_of_study_search
         await fos.click({ force: true }); await fos.fill(q); await page.keyboard.press('Enter'); await w(2500);
         const pills = page.locator('[data-automation-id="selectedItem"]');
         const sel = (await pills.allInnerTexts()).find((t) => OK.test(t) && !BAD.test(t));

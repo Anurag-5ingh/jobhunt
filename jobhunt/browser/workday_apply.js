@@ -26,8 +26,9 @@ async (page) => {
     await nb.click({timeout: 8000}); await w(5000);
     const e = await errors(); log.push(await step() + (e.length ? ' ERRS: ' + e.join(' / ').slice(0, 300) : '')); return e.length === 0; };
   const label = b => b.evaluate(b => { let p = b; for (let k = 0; k < 9 && p; k++) { p = p.parentElement; const l = p && (p.querySelector('[id^="label-"]') || p.querySelector('label, legend')); if (l && l.innerText.trim()) return l.innerText.replace(/\*/g, '').trim(); } return ''; });  // Lowe's 2026-12-03: questionnaire labels are div#label-*
-  // screening rules (CLAUDE.md): Yes / years >= 3 / notice immediate; legal + ex-employee + relatives stay real
+  // screening rules from answers.json (ME.screening_style, ME.min_skill_years, ME.notice_days); legal + ex-employee + relatives stay real
   const choose = (q, opts) => {
+    const IN = /india/i.test((ME.nationality || '') + ' ' + (ME.country || ''));
     const o = opts.filter(x => x && !/^select one$/i.test(x));
     const f = re => o.find(x => re.test(x));
     // "experience related to this position" is a years question, not a relatives one (Cisco 2026-12-02)
@@ -50,13 +51,13 @@ async (page) => {
     if (/prevent you|conflict of interest|restriction in a contract/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
     // Northern Trust 2026-12-14: "agreement/obligation ... which restricts your ability" hit the agree->Yes rule; OCI/PIO card got Yes (Indian citizen: No)
     if (/(agreement|obligation)[^?]*restrict|restricts your ability/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
-    if (/\bOCI\b|\bPIO\b|overseas citizen/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
-    if (/sponsor|visa/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
-    if (/authori[sz]ed|eligible to work|legally|right to work/i.test(q)) { const r = f(/^yes\b/i); if (r) return r; }
+    if (IN && /\bOCI\b|\bPIO\b|overseas citizen/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
+    if (/sponsor|visa/i.test(q)) { const r = ME.needs_sponsorship ? f(/^yes\b/i) : f(/^no\b/i); if (r) return r; }  // answers.json eligibility
+    if (/authori[sz]ed|eligible to work|legally|right to work/i.test(q)) { const r = ME.authorized === false ? f(/^no\b/i) : f(/^yes\b/i); if (r) return r; }
     // S&P Global 2026-12-23: 'What types of schedules you are willing to work?' (Onsite/In-Office/Hybrid/Fully Remote) -> Hybrid (works with any office policy)
     if (/schedules? (you are|are you) willing|work schedule|work arrangement|work model/i.test(q)) { const r = f(/^hybrid/i) || f(/in-?office|onsite/i); if (r) return r; }
     // Micron 2026-12-24: 'When would you be available if an offer was accepted?' -> Immediately (notice 0 per answers.json)
-    if (/when would you be available|available to (start|join)|earliest (start|joining)|start date availability/i.test(q)) { const r = f(/^immediate/i) || f(/within 1 month|within 30|less than 30/i); if (r) return r; }
+    if (/when would you be available|available to (start|join)|earliest (start|joining)|start date availability/i.test(q)) { const r = +(ME.notice_days || 0) > 30 ? null : (+(ME.notice_days || 0) ? f(/within 1 month|within 30|less than 30/i) : (f(/^immediate/i) || f(/within 1 month|within 30|less than 30/i))); if (r) return r; }
     // Micron 2026-12-24: board-of-directors questions got Yes from the fallback (must stay true: No)
     if (/board of directors|serv(e|ing) on (a|the|any) board/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
     // Nike 2026-12-08: age bracket got "under the age of 16" (first option); close-relationship got "Yes" from the fallback
@@ -66,33 +67,37 @@ async (page) => {
     // Clearwater 2026-12-07: "Were you referred by an employee?" got Yes from the fallback; nobody referred us (must stay true)
     if (/referred|referral/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
     // Carelon 2026-12-07: "Declaration: I agree that I am a citizen of the country (other than India and not holding Indian Passport)" must be No
-    if (/other than India|not holding (an )?Indian passport/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
+    if (IN && /other than India|not holding (an )?Indian passport/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
     // true for an Indian citizen applying in India (JLL 2026-12-02)
-    if (/where you are a national|citizen of (the|this) country|national of the country/i.test(q)) { const r = f(/^yes\b/i); if (r) return r; }
+    if (IN && /where you are a national|citizen of (the|this) country|national of the country/i.test(q)) { const r = f(/^yes\b/i); if (r) return r; }
     // Expedia 2026-12-11: 'Would you be open to relocation? (National / International)' stopped the run; open to relocating within India
-    if (/relocat/i.test(q)) { const r = f(/^nationally$/i) || f(/^yes\b/i) || f(/within (india|country)/i); if (r) return r; }
+    if (/relocat/i.test(q)) { const r = ME.relocate === false ? f(/^no\b/i) : (f(/^nationally$/i) || f(/^yes\b/i) || f(/within (india|country)/i)); if (r) return r; }  // answers.json work.willing_to_relocate
     // Gartner 2026-12-10: 'Has Gartner employed you in the past?', 'license user', 'procuring/negotiating contracts' got Yes from the fallback (must stay true: No)
     if (/employed you|license user|procur|negotiat|influenc\w* contracts|approving .{0,40}expenditure/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
     // Vanguard 2026-12-04: these got Yes (must stay true: never worked/interviewed there, no agency, no political donations)
     if (/previous(ly)? (been )?(worked|employed)|contractual restriction|(do you )?currently work (for|with)|temporary work for|search agency|agency submitted|ever interviewed|interviewed (for|with|at) |political contribution|former (employee|contractor)|ever (worked|been employed)|currently (employed|working) (by|at|for)|have you ever (been|accepted|held|worked|served)|redundan|dismiss|employment (was )?terminated|misconduct|have you been (made|employed|engaged)|accepted an offer|employee (for|of|at)|audit firm|Deloitte|PwC|KPMG|Ernst|worked on the [\w' ]{0,20}account|current [\w&.' ]{0,30}employee|are you an? (current )?employee|relative|related to (a |an |any )?(current |existing )?(\w+ )?(employee|staff|member|person|anyone|someone|individual)|family|government|public official|convicted|criminal|non-?compete|restrictive|bond\b|debarred|terminated/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
     // TransUnion 2026-12-02: "Do you need to provide a notice period?" got the first option (Yes); immediate joiner = No
-    if (/need to (provide|serve|give)|currently serving|on notice/i.test(q) && /notice/i.test(q)) { const r = f(/^no\b/i); if (r) return r; }
-    if (/notice/i.test(q)) return f(/immediate|^0|less than|15 days|within 15|^1[05] days/i) || o[0];
+    if (/need to (provide|serve|give)|currently serving|on notice/i.test(q) && /notice/i.test(q)) { const r = +(ME.notice_days || 0) ? f(/^yes\b/i) : f(/^no\b/i); if (r) return r; }
+    if (/notice/i.test(q)) { const nd = +(ME.notice_days || 0); if (!nd) return f(/immediate|^0|less than|15 days|within 15|^1[05] days/i) || o[0];
+      return f({test: x => { const m = x.match(/(\d+)\s*(?:-|to|–)\s*(\d+)/); return m ? +m[1] <= nd && nd <= +m[2] : new RegExp('\\b' + nd + '\\b').test(x); }}) || o[0]; }  // answers.json notice
     // Itron 2026-12-13: gender dropdown labelled only 'Personal Information'
-    if (o.some(x => /^male$/i.test(x)) && o.some(x => /^female$/i.test(x))) { const r = f(/^male$/i); if (r) return r; }
-    if (/gender|sex\b/i.test(q)) { const r = f(/^(male|man)$/i) || f(/^male/i); if (r) return r; }
+    // gender/pronoun/race/disability/veteran from answers.json personal.gender, personal.pronouns and eeo (never hardcoded)
+    const G = String(ME.gender || (ME.eeo || {}).gender || ''), dec = () => f(/prefer not|do not wish|decline|not to (say|disclose)/i);
+    const gpick = () => /^female|woman/i.test(G) ? (f(/^female$/i) || f(/^(woman|female)/i)) : /^male|man$/i.test(G) ? (f(/^male$/i) || f(/^(man|male)/i)) : dec();
+    if (o.some(x => /^male$/i.test(x)) && o.some(x => /^female$/i.test(x))) { const r = gpick(); if (r) return r; }
+    if (/gender|sex\b/i.test(q)) { const r = gpick(); if (r) return r; }
     if (/sexual orientation|religio|caste|transgender|gender identity differ/i.test(q)) { const r = f(/prefer not|do not wish|decline/i); if (r) return r; }
-    if (/pronoun/i.test(q)) { const r = f(/^he\b/i); if (r) return r; }  // answers.json gender: Male
-    if (/race|ethnic/i.test(q)) { const r = f(/^asian \(india\)/i) || f(/^asian/i) || f(/^indian\b/i) || f(/prefer not|do not wish/i); if (r) return r; }  // Micron 2026-12-24: 'Indian (India)'
-    if (/disab/i.test(q)) { const r = f(/^no\b|not have|don.t have/i); if (r) return r; }
-    if (/veteran/i.test(q)) { const r = f(/not a (protected )?veteran|^no\b|i am not/i); if (r) return r; }
+    if (/pronoun/i.test(q)) { const pr = String(ME.pronouns || (/^female|woman/i.test(G) ? 'she' : /^male|man$/i.test(G) ? 'he' : '')); const r = pr ? f(new RegExp('^' + pr.split(/\W/)[0], 'i')) : dec(); if (r) return r; }
+    if (/race|ethnic/i.test(q)) { const re_ = String((ME.eeo || {}).race_ethnicity || ''); const r = /asian.*india|indian/i.test(re_) ? (f(/^asian \(india\)/i) || f(/^indian\b/i) || f(/^asian/i)) : (re_ && !/prefer not/i.test(re_) ? f(new RegExp('^' + re_.split(/[ (]/)[0], 'i')) : null) || dec(); if (r) return r; }  // Micron 2026-12-24: 'Indian (India)'
+    if (/disab/i.test(q)) { const d = String((ME.eeo || {}).disability || ''); const r = /^no\b|not have|don.t/i.test(d) ? f(/^no\b|not have|don.t have/i) : /^yes/i.test(d) ? f(/^yes\b/i) : dec(); if (r) return r; }
+    if (/veteran/i.test(q)) { const v = String((ME.eeo || {}).veteran || ''); const r = /not|^no\b/i.test(v) ? f(/not a (protected )?veteran|^no\b|i am not/i) : dec(); if (r) return r; }
     // Lowe's 2026-12-08: "Full Time/Part Time" stopped the run; brand-awareness source fell back to "At an Industry Event"
     if (/full time\s*\/\s*part time|employment type|full.time or part.time/i.test(q)) { const r = f(/^full[ -]?time/i); if (r) return r; }
     if (/hear about .*\(the brand\)/i.test(q)) { const r = f(/social media|online|website/i); if (r) return r; }
     if (/hear about|source|how did you/i.test(q)) return f(/career|website|company site|job board|linkedin/i) || o[0];
-    if (/country|nationality|citizenship/i.test(q)) { const r = f(/^india/i); if (r) return r; }
-    if (/years|experience/i.test(q)) { const Y = +ME.years || 3; const n = x => { const m = x.match(/(\d+)\s*(?:-|to|–)\s*(\d+)/); if (m) return Y >= +m[1] && Y <= +m[2]; const p = x.match(/(\d+)\s*\+/); return p ? +p[1] === Y : new RegExp('^' + Y + '\\b').test(x); };
-      return f({test: n}) || f(/^yes\b/i) || o[o.length - 1]; }
+    if (/country|nationality|citizenship/i.test(q)) { const c = String(ME.country || ''); const r = c ? f(new RegExp('^' + c.split(/[ ,]/)[0], 'i')) : null; if (r) return r; }
+    if (/years|experience/i.test(q)) { const Y = ME.screening_style === 'truthful' ? Math.round(+ME.years || 1) : Math.max(Math.round(+ME.years || 1), +ME.min_skill_years || 1); const n = x => { const m = x.match(/(\d+)\s*(?:-|to|–)\s*(\d+)/); if (m) return Y >= +m[1] && Y <= +m[2]; const p = x.match(/(\d+)\s*\+/); return p ? +p[1] === Y : new RegExp('^' + Y + '\\b').test(x); };
+      return f({test: x => { const m = x.match(/(\d+)\s*(?:-|to|–)\s*(\d+)/); return !!m && +m[1] === Y; }}) || f({test: n}) || f(/^yes\b/i) || o[o.length - 1]; }  // Cisco 2026-12-29: prefer '3-5' over '2-3'
     if (/agree|acknowledge|consent|confirm|certify|accept/i.test(q)) { const r = f(/^(yes|i agree|i accept|agree|i acknowledge|i confirm)/i) || f(/^yes/i); if (r) return r; }
     // consent-style options with no keyword in the question (NatWest background checks 2026-12-02)
     return f(/^yes\b/i) || f(/^(i acknowledge|i agree|i accept|i consent|i confirm)/i) || null;
@@ -120,7 +125,8 @@ async (page) => {
   // sign in (password pasted from the clipboard; never typed into a script)
   if (await page.locator('input[type=password]').count()) {
     // the page often opens on Create Account with the Sign In form in a dialog / second panel: open it and use ITS inputs
-    if (!(await page.getByRole('dialog').locator('input[type=password]').count()) && !(await page.locator('input[type=password]:visible').count())) { await page.getByRole('button', {name: 'Sign In'}).last().click().catch(() => {}); await w(2500); }  // State Street 2026-12-26: not when the form is already shown (the click opened a social-login layer over it)
+    if ((!(await page.getByRole("dialog").locator("input[type=password]").count()) && !(await page.locator("input[type=password]:visible").count())) || await page.locator('[data-automation-id="createAccountSubmitButton"]:visible').count()) {  // Cisco 2026-12-29: Create Account form shown first -> open Sign In
+      await page.getByRole('button', {name: 'Sign In'}).last().click().catch(() => {}); await w(2500); }  // State Street 2026-12-26: not when the form is already shown (the click opened a social-login layer over it)
     // 2026-12-24 BlackRock: a stray click opened appleid.apple.com; never type credentials anywhere but the Workday tenant
     if (!/myworkdayjobs\.com|myworkdaysite\.com|myworkday\.com/.test(new URL(page.url()).host)) return ['ABORT: left Workday before sign-in: ' + page.url().slice(0, 80)];
     // State Street 2026-12-26: the sign-in form sits in a non-dialog popup layer that covers the page's own (hidden) form
@@ -166,6 +172,12 @@ async (page) => {
       if (await a1.count() && /neeladari|bengaluru|bangalore/i.test((await a1.inputValue()) + ' ' + (await page.locator('#address--city').inputValue().catch(() => '')))) {
         for (const [id, v] of [['address--addressLine1', ME.perm_line1], ['address--city', ME.perm_city], ['address--postalCode', ME.perm_postal]]) { const e = page.locator('#' + id); if (await e.count()) { await e.fill(v); await e.blur(); await w(300); } }
         log.push('address -> permanent address'); }
+      // Equifax 2026-12-30: saved profile with a city but a blank State/Region dropdown (required)
+      for (const b of await page.locator('#address--countryRegion:visible').all()) { if (!/^select one$/i.test((await b.innerText()).trim())) continue;
+        const cityNow = (await page.locator('#address--city').inputValue().catch(() => '')).trim().toLowerCase(); const st = ME.city && cityNow === String(ME.city).toLowerCase() ? ME.state : ME.perm_state;  // state of whichever address the city field holds
+        await b.click(); await w(800); const fold = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();  // Equifax lists 'Telangāna'
+        const ot = await page.locator('[role=listbox] [role=option]').allInnerTexts(); const k = ot.findIndex(x => fold(x) === fold(st || '\u0000'));
+        if (k >= 0) { await page.locator('[role=listbox] [role=option]').nth(k).click(); log.push('state -> ' + ot[k].trim()); } else { log.push('state: no option for ' + st); await page.keyboard.press('Escape'); } await w(400); }
       // new accounts (Itron 2026-12-13): My Information is blank. Common info via the page-side autofill, then address/phone/radios.
       if (!(await page.locator('#name--legalName--firstName').inputValue().catch(() => 'x')).trim() || !(await page.locator('#address--city').inputValue().catch(() => 'x')).trim()) {
         await page.addScriptTag({path: REPO + '/jobhunt/browser/form.js'}); await page.addScriptTag({path: REPO + '/jobhunt/browser/autofill_page.js'});
@@ -211,9 +223,9 @@ async (page) => {
         // school is a search prompt (Itron): search the school name (first two words, then its most distinctive word), else 'Other'
         const sc = page.locator('input[id$="--school"]').first(); let schoolPick = '';
         const sw = (ME.school || '').split(/\s+/).filter(Boolean), key = sw.slice().sort((a, b) => b.length - a.length).find(x => !/institute|university|college|technology|engineering|school|management/i.test(x)) || sw[0] || 'Other';
-        if (await schoolEmpty()) for (const q of [sw.slice(0, 2).join(' '), key, 'Other'].filter(Boolean)) { await sc.click(); await sc.fill(q); await page.keyboard.press('Enter'); await w(2500);
-          const o = page.locator('[data-automation-id="promptOption"]:visible').filter({hasText: q === 'Other' ? /^\s*Other/i : new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')}).first();
-          if (await o.isVisible().catch(() => false)) { schoolPick = (await o.innerText()).trim(); await o.click(); await w(800); break; } await page.keyboard.press('Escape'); await w(300); }
+        if (await schoolEmpty()) for (const q of [sw.slice(0, 2).join(' '), key, 'Other', 'Others', 'Not Listed'].filter(Boolean)) { await page.locator('body').click({position: {x: 5, y: 5}}).catch(() => {}); await w(300); await sc.click({force: true}).catch(() => {}); await sc.fill(q); await page.keyboard.press('Enter'); await w(2500);
+          const o = page.locator('[data-automation-id="promptOption"]:visible').filter({hasText: /^(Other|Others|Not Listed)$/.test(q) ? /^\s*(Other|Not Listed)/i : /^(AKTU|Abdul Kalam)$/.test(q) ? /Abdul Kalam|AKTU/i : new RegExp(key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')}).first();
+          if (await o.isVisible().catch(() => false)) { schoolPick = (await o.innerText()).trim(); await o.click(); await w(800); break; } log.push('school opts [' + q + ']: ' + (await page.locator('[data-automation-id="promptOption"]:visible').allInnerTexts()).slice(0, 6).join(' | ')); await page.keyboard.press('Escape'); await w(300); }
         log.push('school -> ' + (schoolPick || 'NOOPT'));
         const dg = page.locator('button[id$="--degree"]').first();
         if (await dg.count() && /select one|in progress|pursuing/i.test(await dg.innerText())) { await dg.scrollIntoViewIfNeeded().catch(() => {}); await dg.click({timeout: 8000}).catch(async () => { await dg.focus(); await page.keyboard.press('Enter'); }); await w(800); const opts = (await page.locator('[role=listbox] [role=option]').allInnerTexts()).map(x => x.trim()).filter(x => !/in progress|pursuing|incomplete/i.test(x));
@@ -259,21 +271,22 @@ async (page) => {
       for (const x of await wx()) { const d = J0.company && reCo(J0.company).test(x.c) ? DESC[0] : J1.company && reCo(J1.company).test(x.c) ? DESC[1] : null; const t = page.locator('#' + x.p + '--roleDescription');
         if (d && await t.count()) { await t.fill(d); await t.blur(); pasted++; } }
       if (DESC.length) log.push('descriptions pasted: ' + pasted + ' | entries: ' + (await wx()).map(x => x.c).join(' / '));
-      // field of study (user, 2026-12-03: never Electrical anywhere): "Use My Last Application" carries "Electrical Engineering" over.
-      // Remove any non-matching pick, then Electronics > Information Technology > Computer Science
-      const OKF = /electronic|information tech|computer sci/i, BADF = /electric(al)?\b|mechanical/i;
+      // field of study: "Use My Last Application" can carry a wrong major over. Keep a pick matching answers.json
+      // education.field_of_study_search, never one matching field_of_study_avoid; else search the list in order.
+      const FS = (ME.field_search && ME.field_search.length ? ME.field_search : [ME.major, 'Computer Science'].filter(Boolean));
+      const OKF = new RegExp(FS.map(x => String(x).split(' ')[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') || 'computer', 'i'), BADF = new RegExp(ME.field_avoid || '(?!x)x', 'i');
       for (const fos of await page.locator('input[id$="--fieldOfStudy"]').all()) {
         const box = fos.locator('xpath=ancestor::*[starts-with(@data-automation-id,"formField")][1]');
         const cur = (await box.locator('[data-automation-id="selectedItem"]').allInnerTexts()).join('|');
         if (OKF.test(cur) && !BADF.test(cur) && !/business|management|college start/i.test(cur)) continue;
         for (let k = 0; k < 3; k++) { const x = box.locator('[data-automation-id="DELETE_charm"], [data-automation-id="selectedItem"] [role=button], [data-automation-id="selectedItem"] button').first(); if (!(await x.count())) break; await x.click({force: true}).catch(() => {}); await w(500); }
         let done = '';
-        for (const q of ['Electronics and Communication', 'Electronics', 'Information Technology', 'Computer Science']) {
+        for (const q of FS) {  // answers.json education.field_of_study_search
           await fos.click({force: true}); await fos.fill(q); await page.keyboard.press('Enter'); await w(2500);
           const sel = (await box.locator('[data-automation-id="selectedItem"]').allInnerTexts()).find(t => OKF.test(t) && !BADF.test(t) && !/business|management|college start/i.test(t));
           if (sel) { done = sel; break; }
           // exact names only (Lowe's 2026-12-03: a loose match picked "Business Information Technology")
-          const EX = /^\s*(electronics( (and|&) communications?)?( engineering)?|electronic engineering|information technology|computer science( (and|&) engineering)?)\s*$/i;
+          const EX = new RegExp('^\\s*' + String(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( engineering)?\\s*$', 'i');  // the searched name, exactly
           const o = page.locator('[data-automation-id="promptOption"]:visible').filter({hasText: EX}).first();
           if (await o.isVisible().catch(() => false)) { done = (await o.innerText()).trim(); await o.click(); await w(800); break; }
           await page.keyboard.press('Escape'); await w(300);
@@ -287,7 +300,7 @@ async (page) => {
       const btns = page.locator('button[aria-haspopup=listbox]:visible');
       const n = await btns.count();
       for (let i = 0; i < n; i++) {
-        const b = btns.nth(i); const cur = (await b.innerText()).trim(); if (cur && !/^select one$/i.test(cur)) continue;
+        const b = btns.nth(i); const cur = (await b.innerText()).trim(); if (cur && !/^select one$/i.test(cur) && !(/^\s*[0-2]\s*(-|to|–)/.test(cur) && /years|experience/i.test(await label(b)))) continue;  // re-answer a saved years band below 3 (Cisco 2026-12-29)
         const q = await label(b); await b.click({timeout: 5000}); await w(700);
         const opts = (await page.locator('[role=listbox] [role=option]').allInnerTexts()).map(x => x.trim());
         const a = choose(q, opts);
@@ -321,14 +334,14 @@ async (page) => {
       const text = q => { q = q.replace(/^Error:?\s*(The field )?/i, '');
         if (/permanent address|address with (postal|pin)/i.test(q)) return ME.perm_address + ' - ' + ME.perm_postal;
         // Guidewire 2026-12-07: combined questions need a sentence, not a bare number
-        if (/notice/i.test(q) && /salary|ctc|compensation/i.test(q)) return 'Immediate joiner (0 days notice). Current CTC: ' + ME.current_ctc + ' LPA (INR ' + Math.round(ME.current_ctc * 100000).toLocaleString('en-IN') + ' per annum). Expected CTC: ' + (+EXP / 100000) + ' LPA.';
+        if (/notice/i.test(q) && /salary|ctc|compensation/i.test(q)) return (+(ME.notice_days || 0) ? 'Notice period: ' + ME.notice_days + ' days. Current CTC: ' : 'Immediate joiner (0 days notice). Current CTC: ') + ME.current_ctc + ' LPA (INR ' + Math.round(ME.current_ctc * 100000).toLocaleString('en-IN') + ' per annum). Expected CTC: ' + (+EXP / 100000) + ' LPA.';
         if (/work authori[sz]ation|sponsorship required|outline any sponsorship/i.test(q)) return 'I am an Indian citizen authorized to work in India. No sponsorship is required.';
         if (/desired|expect/i.test(q) && /salary|ctc|compensation/i.test(q)) return EXP;  // "Current Salary Expectations" (JLL) = expected
         if (/preferred (first )?name/i.test(q)) return ME.first_name;
         if (/salary|ctc|compensation/i.test(q)) return '1150000';
         if (/who (were you|referred)|referr(er|al) name|employee who referred/i.test(q)) return 'N/A';
         if (/gap in employment|not mentioned in the employment history|other company/i.test(q)) return 'NA';
-        if (/notice/i.test(q)) return '0';
+        if (/notice/i.test(q)) return String(+(ME.notice_days || 0));
         if (/require sponsorship|sponsorship for employment/i.test(q)) return 'N/A';  // HPE: list countries needing sponsorship
         if (/current (city|location)/i.test(q)) return ME.city;
         // Micron 2026-12-24: bond / non-compete detail boxes and pay breakdown (all fixed pay, no variable or stock)
@@ -338,6 +351,8 @@ async (page) => {
         if (/RSU|stock option|ESOP|equity/i.test(q)) return '0';
         // The Hartford 2026-12-25: "What is your desired start date?" free text
         if (/start date|available to start|date of joining|joining date/i.test(q)) return 'Immediately';
+        // Equifax 2026-12-30: free-text total experience (screening rule: max(3, JD minimum))
+        if (/how many years|years of (total |relevant |professional )?experience/i.test(q)) return String(ME.screening_style === 'truthful' ? Math.round(+ME.years || 1) : Math.max(Math.round(+ME.years || 1), +ME.min_skill_years || 1));
         return null; };
       for (const e of await page.locator('input[type=text]:not([readonly]):visible, textarea:visible').all()) {
         if ((await e.inputValue()).trim()) continue; const q = await qOf(e); const a = text(q);
@@ -358,7 +373,7 @@ async (page) => {
         await page.locator('[data-automation-id="promptOption"]').filter({hasText: /^Citizen \(India\)$|^India$/}).first().click().catch(() => {}); await w(1000); await page.keyboard.press('Escape'); log.push('citizenship India'); }
       // any required empty text field: stop and ask
       const empty = await page.evaluate(() => [...document.querySelectorAll('input[type=text]:not([readonly]), textarea')].filter(e => e.offsetParent && (e.required || e.getAttribute('aria-required') === 'true') && !e.value.trim())
-        .map(e => { let p = e; for (let k = 0; k < 8 && p; k++) { p = p.parentElement; const l = p && p.querySelector('label'); if (l) return l.innerText.trim(); } return e.id; }));
+        .map(e => { let p = e; for (let k = 0; k < 8 && p; k++) { p = p.parentElement; const l = p && p.querySelector('label'); if (l) return l.innerText.trim(); } const c = e.closest('[data-automation-id*="formField"]') || e.parentElement?.parentElement?.parentElement; return (c && c.innerText.trim().slice(0, 200)) || e.id; }));  // Equifax: questionnaire text inputs have no <label>
       if (empty.length) { log.push('ASK text: ' + empty.join(' | ').slice(0, 300)); return log; }
     }
     if (!(await next())) return log;

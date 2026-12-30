@@ -15,6 +15,8 @@ t = dump.read_text(); low = t.lower()
 a = json.load(open('data/answers.json')); p, w, e = a['personal'], a['work'], a['education']
 sys.path.insert(0, '.'); from jobhunt.profile import me; ME = me()
 CUR = str(ME['current_ctc']); EXP = str(ME['expected_ctc']); MINY = int(float(ME['years'] or 0))
+TRUTH = ME.get('screening_style') == 'truthful'  # answers.json screening.style
+if not TRUTH: MINY = max(MINY, int(float(ME.get('min_skill_years') or 0)))
 def lakh(v):  # '11.5' -> r'11\.5|11,?50,?000'
     try: n = int(round(float(v) * 100000))
     except ValueError: return re.escape(v)
@@ -31,8 +33,9 @@ for label, val in [('name', ME['last_name'].lower()), ('email', p['email'].lower
     if val not in re.sub(r'[\s()+-]', '', low) and val not in low: warn(f'{label} not on the page ({val})')
 cur_co = (ME['current_company'] or '').split(' ')[0].lower()
 if cur_co and cur_co not in low: warn(f'current company {ME["current_company"]} not shown (blank current company?)')
-if re.search(r'electrical', low): warn('"Electrical" on the page: field of study must be Electronics/IT/CS (never Electrical)')
-for old in [x for x in (a.get('autofill_wrong') or '').split('|') if x and x != 'electrical' and x != cur_co]:  # stale autofill values (answers.json)
+avoid = (e.get('field_of_study_avoid') or '').strip()  # answers.json education.field_of_study_avoid
+if avoid and re.search(avoid, low): warn(f'field of study the user avoids is on the page ({avoid}): pick from education.field_of_study_search')
+for old in [x for x in (a.get('autofill_wrong') or '').split('|') if x and not (avoid and re.fullmatch(avoid, x)) and x != cur_co]:  # stale autofill values (answers.json)
     if re.search(rf'\b{old}\b', low) and old not in (job.get('location', '') + jd[:3000]).lower(): warn(f'stale autofill value on the page: {old}')
 for oldt, newt in (a.get('title_fixes') or {}).items():  # old job titles a saved portal profile may carry
     if re.search(oldt, low): warn(f'old title on the page ({oldt}): should be "{newt}"')
@@ -47,17 +50,20 @@ for s in near(r'expected (ctc|salary|compensation)|salary expectation'):
     if not re.search(lakh(EXP) + ('|' + lakh(str(ME['expected_ctc_big'])) if ME['expected_ctc_big'] else ''), s): warn(f'expected CTC not {EXP} LPA: ' + s[:90].replace('\n', ' '))
 for s in near(r'current (ctc|salary|compensation)'):
     if not re.search(lakh(CUR), s): warn(f'current CTC not {CUR} LPA: ' + s[:90].replace('\n', ' '))
+ND = int(float(ME.get('notice_days') or 0))  # answers.json work.notice_period_days
 for s in near(r'notice period', 60):
-    if re.search(r'\b(30|45|60|90)\s*days|1 month|2 months|3 months', s): warn('notice period not immediate: ' + s[:90].replace('\n', ' '))
+    days = [int(x) for x in re.findall(r'\b(\d{1,3})\s*days', s)] + [30 * int(x) for x in re.findall(r'\b(\d)\s*months?', s)]
+    if ND == 0 and (days and max(days) > 0 or re.search(r'1 month', s)): warn('notice period not immediate: ' + s[:90].replace('\n', ' '))
+    elif ND and days and ND not in days and not any(abs(d - ND) <= 15 for d in days): warn(f'notice period not {ND} days: ' + s[:90].replace('\n', ' '))
 # years answers: never below the user's years (ME.years) or below the JD minimum (screening rule)
 mreq = re.search(r'Years: required (\d+)', rep); req = int(mreq.group(1)) if mreq else 0
 for m in re.finditer(r'(?<!work )(years?|experience)(?! \d+\n)[^\n]{0,120}\n?\s*[:=-]?\s*(\d{1,2}(?:\.\d)?)\s*(?:years?|yrs?)?\b', low):
     n = float(m.group(2))
-    if n < MINY or (req and n < req): warn(f'years answer {m.group(2)} below {max(MINY, req)}: ' + m.group(0)[:90].replace('\n', ' '))
+    if not TRUTH and (n < MINY or (req and n < req)): warn(f'years answer {m.group(2)} below {max(MINY, req)}: ' + m.group(0)[:90].replace('\n', ' '))
 for m in re.finditer(r'(do you have|have you|are you)[^\n?]{0,140}\?\s*\n?\s*(no|0)\b', low):
     pre = low[max(0, m.start() - 80):m.start()]; pre = re.split(r'[?:]\s|\n\s*\n|\n(?:yes|no|\d+)\n', pre)[-1]
     q = pre + m.group(0)  # same question only ('how many weeks of notice ... are you required')
-    if not re.search(r'visa|sponsor|relative|related|previously|ex-?employ|employed by|contractor|criminal|convict|disabilit|veteran|non-?compete|government|notice', q):
+    if not TRUTH and not re.search(r'visa|sponsor|relative|related|previously|ex-?employ|employed by|contractor|criminal|convict|disabilit|veteran|non-?compete|government|notice|relocat', q):
         warn('skill/condition answered No: ' + q[:110].replace('\n', ' '))
 if not re.search(r'\.pdf|resume|cv', low): warn('no resume/CV visible on the page: check the upload')
 vals = '\n'.join(l for l in low.split('--- fields ---')[-1].split('\n') if l.startswith('= '))  # chosen values only

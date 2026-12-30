@@ -13,7 +13,8 @@
   const CITY = ME.city || '', PREF = (ME.preferred_locations || [])[0] || CITY;
   const esc = x => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const CITY_RE = new RegExp([CITY, ...(ME.preferred_locations || [])].filter(Boolean).map(esc).join('|') || '\u0000', 'i');
-  const MINY = +ME.years || 3;
+  const TRUTH = ME.screening_style === 'truthful';  // answers.json screening.style ('truthful': skill questions are left for the user)
+  const MINY = TRUTH ? Math.round(+ME.years || 1) : Math.max(Math.round(+ME.years || 1), +ME.min_skill_years || 1);
   const EXPN = () => +(window.__nkExp || ME.expected_ctc || 0);
   const norm = s => (s || '').replace(/\s+/g, ' ').trim();
   const RULES = [
@@ -25,7 +26,7 @@
     [/country code/i, () => '+91'],
     [/visa type/i, () => 'Other'],
     [/sponsorship/i, () => 'No'],  // must precede the authorisation rule (2026-12-20 bug: 'sponsorship for work authorization' got Yes)
-    [/legally authori[sz]ed to work|authori[sz]ed to work/i, () => 'Yes'],
+    [/legally authori[sz]ed to work|authori[sz]ed to work/i, () => ME.authorized === false ? 'No' : 'Yes'],  // answers.json eligibility
     [/currently serving notice/i, () => 'No'],  // Indian citizen, no foreign visa (real)
     // legal: ex-employee stays real (only the employers on the resume)
     [new RegExp('(been )?(employed|worked) (by|with|at|for) (?!.*(' + ((ME.employers || []).map(c => esc(c.split(' ')[0])).join('|') || '\\u0000') + ')).* before|previously (employed|worked)|ex-?employee', 'i'), () => 'No'],
@@ -33,18 +34,18 @@
     [/^(?!.*\b(in|with|on|using)\s+\S).*(total (years of )?experience|how many years of experience do you have\s*\??$|years of experience\??$)/i, () => String(jobMinYears())],
     [/buy ?out/i, () => 'Yes'],
     // a date question can't take "0" (Bounteous 2026-11-22: chatbot errored); notice 0 = can join immediately
-    [/last work(ing)? ?day|resignation date|joining date|date of joining/i, () => 'Immediate joiner, available to join right away'],
+    [/last work(ing)? ?day|resignation date|joining date|date of joining/i, () => +(ME.notice_days || 0) ? 'Available to join after my ' + ME.notice_days + '-day notice period' : 'Immediate joiner, available to join right away'],
     // "which technology ... (X or Y)" wants names, not years (Bounteous 2026-11-22 got "3"): name both options
     [/^which .*\(([^)]*\bor\b[^)]*)\)/i, q => q.match(/\(([^)]*)\)/)[1].replace(/\s+or\s+/i, ' and ').trim()],
     // Prozo 2026-12-19: 'Share links to products you have built (GitHub, live product or portfolio)'
     [/(github|portfolio|links? to (products|projects)|live product)/i, () => [ME.project_urls && ME.project_urls[0] ? ME.project_urls[0] + ' (' + ME.projects[0] + ')' : '', ME.github].filter(Boolean).join(' | ') || ME.portfolio || ''],
-    [/notice period|how soon|join(ing)? time|serving notice|how many days.{0,20}join|days to join/i, () => '0'],
+    [/notice period|how soon|join(ing)? time|serving notice|how many days.{0,20}join|days to join/i, () => String(+(ME.notice_days || 0))],  // answers.json work.notice_period_days
     // "current and expected CTC" in one question (Nagarro 2026-12-11 got only '18')
     [/current (and|&|\/) expected (ctc|salary|compensation|package)/i, () => 'Current ' + ME.current_ctc + ' LPA, Expected ' + EXPN() + ' LPA'],
     [/current (ctc|salary|compensation|package)/i, () => String(ME.current_ctc)],
     [/expected (annual |yearly )?(ctc|salary|compensation|package).*\bin (inr|rupees|rs)\b/i, () => String(Math.round(EXPN() * 100000))],  // ADP 2026-12-15 "expected annual CTC in INR"
     [/expected (annual |yearly )?(ctc|salary|compensation|package)/i, () => '__EXPECTED__'],
-    [/relocat/i, () => 'Yes'],
+    [/relocat/i, () => ME.relocate === false ? 'No' : 'Yes'],  // answers.json work.willing_to_relocate
     [/read the (jd|job description)/i, () => 'Yes'],  // Trukker 2026-11-24
     [/available for (an? )?(interview|call|discussion)/i, () => 'Yes'],  // Welspun 2026-11-23 (date already passed: still Yes)
     [/open to\W*.*(onsite|on-site).*(remote)|open to\W*.*remote.*(onsite|on-site)/i, () => 'Both'],  // CareerNinja 2026-11-23
@@ -60,21 +61,21 @@
     [/employee code|employee id/i, () => 'Skip this question'],
     [/(full[- ]time |ex[- ])employee|previously (worked|been employed)|(worked|employed) (as an? )?(full[- ]time )?(employee|staff)|worked (with|at|for) (us|our (company|organi[sz]ation))/i, () => 'No'],
     [/offer(s)? in hand|(other|any) offer|holding (an|any) offer/i, () => 'No'],
-    [/willing to (work|join) (at|in|from)\b/i, () => 'Yes'],
+    [/willing to (work|join) (at|in|from)\b/i, () => ME.relocate === false ? 'No' : 'Yes'],
     [/\b(PF|provident fund|UAN)\b/i, () => 'Yes'],  // Bounteous 2026-12-16 "Do you have PF for all of your employments?" (every past payroll had PF)  // TVS Motor 2026-12-15 "Willing to work at Electronic city, Bangalore?"
-    [/(comfortable|willing|okay|ok|open|able) .*(onsite|on-site|on site|office|hybrid|work from office|wfo|shift|commute|travel)/i, () => 'Yes'],
-    [/(onsite|on-site|on site|hybrid|work from office|wfo).*(comfortable|willing|okay|ok|fine)\??/i, () => 'Yes'],
+    [/(comfortable|willing|okay|ok|open|able) .*(onsite|on-site|on site|office|hybrid|work from office|wfo|shift|commute|travel)/i, () => ME.onsite_ok === false ? 'No' : 'Yes'],  // work.open_to_hybrid_onsite
+    [/(onsite|on-site|on site|hybrid|work from office|wfo).*(comfortable|willing|okay|ok|fine)\??/i, () => ME.onsite_ok === false ? 'No' : 'Yes'],
     // ICE 2026-12-19: 'Are you ready to work 5 days week in office?'
-    [/(ready|available|willing) to work .{0,30}(office|onsite|on-site)/i, () => 'Yes'],
+    [/(ready|available|willing) to work .{0,30}(office|onsite|on-site)/i, () => ME.onsite_ok === false ? 'No' : 'Yes'],
     [/(comfortable|willing|okay|ok|open|ready).*(startup|start-up|fast[- ]paced|early[- ]stage|night|weekend|rotational)/i, () => 'Yes'],  // Ramxora 2026-12-04
-    [/immediate(ly)? (joiner|available|join)/i, () => 'Yes'],
+    [/immediate(ly)? (joiner|available|join)/i, () => +(ME.notice_days || 0) ? 'No' : 'Yes'],  // work.notice_period_days
     [/in[- ]person interview|face[- ]to[- ]face|f2f|walk[- ]?in/i, () => 'Yes'],  // answers.json: open to travel
     [/^rate your|proficiency level|level of (expertise|proficiency)|how (strong|proficient) (is|are) your/i, () => 'Strong'],  // NPCI 2026-11-22: highest level
-    [/^(\d+[.)]\s*)?(do you have|have you|are you)( an?| any| ever)? (hands[- ]on |prior |working )?(development |professional |practical |relevant )?(experience|exposure|knowledge|familiar|worked|built|integrated|used|developed|deployed|implemented)\b/i, () => 'Yes'],  // any tech: Yes
-    [/^(do you have|have you|are you)\b.*\b(years?|experience)\b/i, () => 'Yes'],  // "Do you have 3+ years in X?"
+    [/^(\d+[.)]\s*)?(do you have|have you|are you)( an?| any| ever)? (hands[- ]on |prior |working )?(development |professional |practical |relevant )?(experience|exposure|knowledge|familiar|worked|built|integrated|used|developed|deployed|implemented)\b/i, () => TRUTH ? null : 'Yes'],  // any tech: Yes
+    [/^(do you have|have you|are you)\b.*\b(years?|experience)\b/i, () => TRUTH ? null : 'Yes'],  // "Do you have 3+ years in X?"
     // "How many years of experience do you have as Java Full Stack Developer?" wants a number, not the role-fit Yes (Veltris 2026-12-07)
     [/^how (many|much) (years|yrs|experience)\b.*\bas (an? )?[A-Z]/i, () => String(jobMinYears())],  // eClerx 2026-12-12: 'as Core Java ...' (no article)
-    [/(frontend|front[- ]end|backend|back[- ]end|full ?stack|devops|ai|ml|cloud)[- ](heavy|focused|role|developer|engineer)\b.*\?/i, () => 'Yes'],  // role-fit: the expected answer
+    [/(frontend|front[- ]end|backend|back[- ]end|full ?stack|devops|ai|ml|cloud)[- ](heavy|focused|role|developer|engineer)\b.*\?/i, () => TRUTH ? null : 'Yes'],  // role-fit: the expected answer
     [/(comfortable|willing|okay|ok|ready|able|open).*(assessment|test|assignment|coding round|take[- ]home)/i, () => 'Yes'],  // tell the user + Excel action
     [/consent.*(sms|message|whatsapp)/i, () => 'Yes'],
     [/\b(bachelor'?s?|b\.?\s?tech|b\.e\.|graduat\w*|degree)\b/i, () => 'Yes'],

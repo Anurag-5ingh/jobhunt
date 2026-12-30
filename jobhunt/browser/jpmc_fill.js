@@ -43,10 +43,11 @@ async (page) => {
   // 2 Questions (the years question appears only after the high-school answer)
   if (section() === 2) {
     await radio('Are you at least 18 years of age?', 'Yes');
-    await radio('For the position you are applying to, are you legally authorized', 'Yes');
-    await radio('Will you now or in the future require sponsorship', 'No');
-    await radio('Do you hold an Indian Passport?', 'Yes');
-    await radio('Do you hold citizenship or a passport of any country other than India?', 'No');
+    const YN = v => v ? 'Yes' : 'No', IN = /india/i.test((ME.nationality || '') + ' ' + (ME.country || ''));  // answers.json eligibility (truthful)
+    await radio('For the position you are applying to, are you legally authorized', YN(ME.authorized !== false));
+    await radio('Will you now or in the future require sponsorship', YN(!!ME.needs_sponsorship));
+    await radio('Do you hold an Indian Passport?', YN(IN && ME.holds_passport !== false));
+    await radio('Do you hold citizenship or a passport of any country other than India?', YN(!IN));
     await radio('Do you have a High School diploma', 'Yes');
     await wait(2000);
     await radio('Please select the relevant years of work experience', 'At least 2 years of experience');

@@ -7,7 +7,7 @@
 //   "ASK: <question> opts=..."                          -> a question it can't answer: answer by hand, run again
 //   "SKIP: already applied"
 async (page) => {
-  const ME = /*ME*/globalThis.ME/*ME*/ || {}, MINY = +ME.years || 3;
+  const ME = /*ME*/globalThis.ME/*ME*/ || {}, TRUTH = ME.screening_style === 'truthful', MINY = TRUTH ? Math.round(+ME.years || 1) : Math.max(Math.round(+ME.years || 1), +ME.min_skill_years || 1);  // answers.json screening
   const FORM = (/*REPO*/globalThis.REPO/*REPO*/ || '.') + '/jobhunt/browser/form.js';
   const w = ms => page.waitForTimeout(ms);
   const slug = await page.evaluate(() => window.__hrJob);
@@ -25,7 +25,7 @@ async (page) => {
   const done = () => /\/job\/applied/.test(page.url());
   const log = [];
   const jobMin = Math.max(MINY, parseInt((head.match(/(\d{1,2})\s*-\s*\d{1,2}\s*(?:Years?|Yrs?)/i) || [0, MINY])[1], 10));
-  const yearsFor = q => { const m = q.match(/(\d{1,2})\s*\+?\s*(?:(?:-|to)\s*\d{1,2}\s*)?(?:years?|yrs?)/i); return String(Math.max(MINY, m ? +m[1] : jobMin)); };
+  const yearsFor = q => { if (TRUTH) return String(MINY); const m = q.match(/(\d{1,2})\s*\+?\s*(?:(?:-|to)\s*\d{1,2}\s*)?(?:years?|yrs?)/i); return String(Math.max(MINY, m ? +m[1] : jobMin)); };
   for (let step = 0; step < 4 && !done(); step++) {
     await page.addScriptTag({path: FORM});
     const fields = await page.evaluate(() => __jh.scan());
@@ -39,15 +39,17 @@ async (page) => {
       const opts = (f.options || []).map(o => o.toLowerCase());
       let a = null;
       if (/rate\b.*\bscale|scale of 1\s*(?:-|to)?\s*10|out of 10/i.test(q)) a = opts.length ? (opts.find(o => /^8\b/.test(o)) || opts[opts.length - 2] || opts[0]) : '8';  // self-rating: strong, not maximal (2026-11-26)
-      else if (/relocat/i.test(q)) a = 'yes';  // Reflion 2026-12-19: 'residing in Mumbai or willing to relocate' was answered no
+      else if (/relocat/i.test(q)) a = ME.relocate === false ? 'no' : 'yes';  // Reflion 2026-12-19; answers.json work.willing_to_relocate
       else if (/current(ly)? (living|located|based|resid)|living in|located in|reside/i.test(q)) a = ME.city && q.toLowerCase().includes(ME.city.toLowerCase()) ? 'yes' : 'no';
-      else if (/relocat|willing|comfortable|open to|okay|ok with|work from office|onsite|on-site|hybrid/i.test(q)) a = 'yes';
+      else if (/work from office|onsite|on-site|hybrid|in office|from the office/i.test(q)) a = ME.onsite_ok === false ? 'no' : 'yes';  // work.open_to_hybrid_onsite
+      else if (/willing|comfortable|open to|okay|ok with/i.test(q)) a = 'yes';
       else if (/current.*expected|expected.*current/i.test(q) && /ctc|salary|compensation|package/i.test(q)) a = 'Current ' + ME.current_ctc + ' LPA, Expected ' + expected + ' LPA';  // Loylogic 2026-12-27 got only the current CTC
       else if (/current.*(ctc|salary|compensation)/i.test(q)) a = /lpa|e\.g\., \d+\)/i.test(q) ? String(ME.current_ctc) : ME.current_ctc + ' LPA';
       else if (/expect.*(ctc|salary|compensation)|(ctc|salary|compensation).*expect/i.test(q)) a = /lpa|e\.g\., \d+\)/i.test(q) ? expected : expected + ' LPA';
       else if (/college|university|institute|alma mater/i.test(q) && !/^(do|did|are|have)\b/i.test(q)) a = ME.school || '';  // 2026-11-27 Xneeti
-      else if (/last work(ing)? ?day|resignation date|joining date|date of joining/i.test(q)) a = 'Immediate joiner, available to join right away';  // InnovationM 2026-12-05
-      else if (/notice/i.test(q)) a = opts.length ? (opts.find(o => /immediate|0|15 days or less/.test(o)) || opts[0]) : 'Immediate joiner (0 days)';
+      else if (/last work(ing)? ?day|resignation date|joining date|date of joining/i.test(q)) a = +(ME.notice_days || 0) ? 'Available to join after my ' + ME.notice_days + '-day notice period' : 'Immediate joiner, available to join right away';  // InnovationM 2026-12-05; notice from answers.json
+      else if (/notice/i.test(q)) { const nd = +(ME.notice_days || 0); const band = o => { const m = o.match(/(\d+)\s*(?:-|to|–)\s*(\d+)/); return m ? +m[1] <= nd && nd <= +m[2] : new RegExp('\\b' + nd + '\\b').test(o); };
+        a = opts.length ? (nd ? (opts.find(band) || opts[0]) : (opts.find(o => /immediate|0|15 days or less/.test(o)) || opts[0])) : (nd ? nd + ' days' : 'Immediate joiner (0 days)'); }
       else if (/^(do|does|have|has|are|is|did|can|could|would|will) you/i.test(q) && !/visa|sponsor|previously (worked|employed)|relative/i.test(q)) a = 'yes';
       else if (/total|it experience|overall|professional experience(?! in)/i.test(q) && /year|exp/i.test(q) && !/\b(in|with|on|using)\s+[A-Z]/.test(q)) a = /\(in years\)|numeric|number/i.test(q) || f.kind === 'text' ? String(jobMin) : jobMin + ' years';
       else if (/years?|how long/i.test(q)) a = yearsFor(q);

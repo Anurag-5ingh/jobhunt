@@ -3,6 +3,11 @@
 Everything personal lives in `data/` and `resume/` (gitignored). `python3 -m jobhunt init` creates them from `templates/`.
 After editing `data/answers.json` or `resume/master.json`, run `python3 -m jobhunt build`.
 
+**Your answers, not the author's.** Every value a form needs (notice period, salary, relocation, office work, screening
+style, legal answers, diversity answers, field of study) comes from `data/answers.json`. Change it there, run
+`python3 -m jobhunt build`, and the answer engine, the one-call autofill and every portal script use the new value. No
+script hardcodes a personal answer; if you find one, it's a bug.
+
 ## data/my_rules.md
 Your rules in plain language (which companies, salary rule, screening style, limits). The AI reads it after AGENTS.md
 and it wins on any conflict. Add dated lines as you decide things ("2027-01-10: skip company X").
@@ -11,10 +16,11 @@ and it wins on any conflict. Add dated lines as you decide things ("2027-01-10: 
 | Key | Meaning |
 |---|---|
 | `personal` | name, email, phone (+ `phone_country_code`), `current_city`, state, country, address, `permanent_address` / `permanent_postal_code` (for forms that need a full address), `date_of_birth` (YYYY-MM-DD), links |
-| `work` | `current_company`, `current_title`, `total_experience_years`, `current_ctc_lpa`, `expected_ctc_lpa`, `expected_ctc_rule` (text the AI follows per company type), `notice_period_days`, `preferred_locations`, `willing_to_relocate`, `product_company` (Naukri "product/service company" questions) |
-| `education` | `degree`, `major`, `school`, `start`/`end` (YYYY-MM), `cgpa`, `percentage`, `graduation_year` |
-| `eligibility` | work authorisation, visa sponsorship, ex-employee, relatives, background check (always truthful) |
-| `eeo` | voluntary diversity answers (default "Prefer not to say") |
+| `work` | `current_company`, `current_title`, `total_experience_years`, `current_ctc_lpa`, `expected_ctc_lpa`, `expected_ctc_big_lpa` (ask at companies tagged `bigtech`; empty = same), `expected_ctc_rule` (text the AI follows per company type), `notice_period_days` (0 = immediate; 30/45/60/90 work everywhere: answers, autofill, Naukri/Hirist/Workday scripts, final-page check), `preferred_locations`, `willing_to_relocate`, `open_to_hybrid_onsite`, `product_company` (Naukri "product/service company" questions) |
+| `screening` | `style`: `pass` (default: Yes to skill/tool questions, years = what the question or JD asks, never below `min_skill_years`) or `truthful` (skill questions left to you/the AI to answer from the resume, years = your real total). `min_skill_years`: empty = your total experience |
+| `education` | `degree`, `major`, `school`, `start`/`end` (YYYY-MM), `cgpa`, `percentage`, `graduation_year`, `field_of_study_search` (Workday field-of-study search order when your exact major isn't listed), `field_of_study_avoid` (regex of near-miss majors never to pick) |
+| `eligibility` | `authorized_to_work_in_india`, `requires_visa_sponsorship`, `holds_passport`, ex-employee, `related_to_employee`, `background_check_consent` (always truthful; every script reads these) |
+| `eeo` | voluntary diversity answers (default "Prefer not to say"); with `personal.gender` / `personal.pronouns` they drive gender, pronoun, race, disability and veteran dropdowns |
 | `salary_unit` | `LPA` (India). Other countries: keep numbers in your unit and edit the wording in `jobhunt/answers.py` |
 | `title_fixes` | `{"old title regex": "current title"}` — fixes stale titles that portals carry over from your last application |
 | `autofill_wrong` | regex of stale values portal autofill puts in (old city, old employer in current-job fields, wrong field of study) |

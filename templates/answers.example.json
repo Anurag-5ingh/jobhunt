@@ -52,7 +52,9 @@
     "payroll_company": "",
     "payroll_company_rule": "",
     "employment_type_if_asked": "",
-    "product_company": true
+    "product_company": true,
+    "expected_ctc_big_lpa": "",
+    "_expected_ctc_big_note": "Ask for companies tagged 'bigtech' in data/companies.json. Empty = same as expected_ctc_lpa."
   },
   "education": {
     "degree": "",
@@ -64,7 +66,11 @@
     "cgpa": null,
     "percentage": null,
     "graduation_year": null,
-    "highest_qualification": ""
+    "highest_qualification": "",
+    "field_of_study_search": [],
+    "_field_of_study_search_note": "Workday field-of-study search order when your exact major is not in the list (empty = your major, then Computer Science).",
+    "field_of_study_avoid": "",
+    "_field_of_study_avoid_note": "regex of field-of-study options never to pick (e.g. a near-miss of your real major)"
   },
   "eligibility": {
     "authorized_to_work_in_india": true,
@@ -74,7 +80,8 @@
     "background_check_consent": true,
     "requires_visa_sponsorship_note": "",
     "has_non_compete": false,
-    "previously_applied_to_company": "check data/accounts.json"
+    "previously_applied_to_company": "check data/accounts.json",
+    "holds_passport": null
   },
   "eeo": {
     "_note": "Voluntary diversity questions. Use 'Prefer not to say' / 'Decline' unless the user gives an answer.",
@@ -88,7 +95,7 @@
   "how_did_you_hear": "Company careers website",
   "title_fixes": {},
   "_title_fixes_note": "Workday 'Use My Last Application' old titles (regex) -> current title (MSD 2026-12-09)",
-  "autofill_wrong": "electrical",
+  "autofill_wrong": "",
   "_autofill_wrong_note": "regex of stale values portal autofill puts in (old address, previous employer in current-company fields, wrong field of study)",
   "learned": [],
   "still_needed": {
@@ -98,5 +105,10 @@
     "class_10_percent_year": "",
     "class_12_percent_year": "",
     "pan_aadhaar": ""
+  },
+  "screening": {
+    "_note": "How screening questions get answered. style 'pass' = what the recruiter screens for: Yes to skill/tool questions, years = what the question or JD asks (never below min_skill_years). style 'truthful' = Yes only for skills your resume shows, years = your real total experience. Legal questions (visa, work authorisation, relatives, ex-employee) always use 'eligibility' below, truthfully.",
+    "style": "pass",
+    "min_skill_years": null
   }
 }

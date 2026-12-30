@@ -67,7 +67,11 @@ QUESTIONS = [  # (key in the setup answers, prompt, default)
     ("total_experience_years", "Total years of experience", ""), ("max_required_years", "Skip jobs asking more than N years", ""),
     ("current_company", "Current / last company", ""), ("current_title", "Current / last job title", ""),
     ("current_ctc_lpa", "Current salary (LPA)", ""), ("expected_ctc_lpa", "Expected salary (LPA)", ""),
-    ("notice_period_days", "Notice period in days (0 = immediate)", "0"),
+    ("notice_period_days", "Notice period in days (0 = immediate, e.g. 30, 45, 60, 90)", "0"),
+    ("expected_ctc_big_lpa", "Expected salary at big-tech companies, LPA (Enter = same as above)", ""),
+    ("willing_to_relocate", "Willing to relocate? (yes/no)", "yes"),
+    ("open_to_hybrid_onsite", "OK with hybrid / office work? (yes/no)", "yes"),
+    ("screening_style", "Screening answers: 'pass' (Yes to skill questions, years = what the job asks) or 'truthful' (only what your resume shows)", "pass"),
     ("degree", "Degree (e.g. B.Com, B.Tech)", ""), ("major", "Major / field of study", ""), ("school", "College", ""),
     ("graduation_year", "Graduation year", ""),
 ]
@@ -106,10 +110,18 @@ def init(field: str = "", answers_file: str = "", resume: str = "", yes: bool = 
         if v.get(k) and not w.get(k):
             w[k] = v[k]
     for k in ("total_experience_years", "current_ctc_lpa", "notice_period_days"):
-        if num(v.get(k)) is not None and w.get(k) in (None, ""):
+        if num(v.get(k)) is not None and (w.get(k) in (None, "") or (new and k == "notice_period_days")):  # template default is 0
             w[k] = num(v[k]) if "." in v[k] else int(num(v[k]))
     if v.get("expected_ctc_lpa") and not w.get("expected_ctc_lpa"):
         w["expected_ctc_lpa"] = v["expected_ctc_lpa"]
+    if num(v.get("expected_ctc_big_lpa")) is not None and w.get("expected_ctc_big_lpa") in (None, ""):
+        w["expected_ctc_big_lpa"] = num(v["expected_ctc_big_lpa"])
+    yes_no = lambda x: str(x).strip().lower() in ("y", "yes", "true", "1")
+    for k in ("willing_to_relocate", "open_to_hybrid_onsite"):  # template defaults are true: a new file takes the answer
+        if v.get(k) and (new or w.get(k) is None):
+            w[k] = yes_no(v[k])
+    if v.get("screening_style") in ("pass", "truthful") and (new or not (a.get("screening") or {}).get("style")):
+        a.setdefault("screening", {})["style"] = v["screening_style"]
     if v.get("locations") and not w.get("preferred_locations"):
         w["preferred_locations"] = [x.strip().title() for x in v["locations"].split(",") if x.strip()]
     for k in ("degree", "major", "school"):

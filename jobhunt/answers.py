@@ -40,14 +40,15 @@ def _sim(a: str, b: str) -> float:
 
 
 def expected_ctc_lpa(a: dict, company: str = "") -> tuple:
-    """(lpa, why) from expected_ctc_rule: big tech 22, otherwise the default 18."""
+    """(lpa, why): work.expected_ctc_big_lpa for companies tagged bigtech (when set), else work.expected_ctc_lpa."""
     tags = set()
     for d in json.loads(COMPANIES.read_text()):
         if company and d["name"].lower() == company.lower():
             tags |= set(d.get("tags", []))
-    if "bigtech" in tags:
-        return 22, "big tech (companies.json tag) per expected_ctc_rule"
-    return int(float(a["work"]["expected_ctc_lpa"])), "default per expected_ctc_rule; use 16 for IT services, 18 startups (never 20+)"
+    big = a["work"].get("expected_ctc_big_lpa")  # answers.json: the ask for big-tech companies ('' = same as the default)
+    if "bigtech" in tags and big not in (None, ""):
+        return int(float(big)), "big tech (companies.json tag): work.expected_ctc_big_lpa"
+    return int(float(a["work"]["expected_ctc_lpa"])), "default: work.expected_ctc_lpa (see work.expected_ctc_rule)"
 
 
 def _standard(a: dict, company: str):
@@ -56,8 +57,13 @@ def _standard(a: dict, company: str):
     from .profile import me
     mine = {c.split()[0].lower() for c in me().get("employers", []) if c}  # employers on the resume (legal answer: truthful)
     prev = "Yes" if company and company.split()[0].lower() in mine else "No"
+    yn = lambda b: "Yes" if b else "No"
+    style = _style(a)
+    nd = int(float(w.get("notice_period_days") or 0))  # the user's own notice period (answers.json work.notice_period_days)
+    notice = "0 days (immediate joiner)" if nd == 0 else f"{nd} days"
+    start = "Immediately (0 days notice); any date from today" if nd == 0 else f"After my {nd}-day notice period"
     return [
-        (r"notice period|how soon can you (join|start)|when can you (join|start)|joining time", "0 days (immediate joiner)", "notice"),
+        (r"notice period|how soon can you (join|start)|when can you (join|start)|joining time", notice, "notice"),
         (r"(expected|desired) (ctc|salary|compensation|pay)|salary expectation", f"{ctc} LPA ({ctc * 100000} INR/year); {why}", "expected_ctc"),
         (r"current (ctc|salary|compensation)|current annual|present salary", f"{w['current_ctc_lpa']} LPA ({int(w['current_ctc_lpa'] * 100000)} INR/year)", "current_ctc"),
         (r"^(do|have) you (have )?(any |an )?(prior |hands[- ]on |working )?(experience|exposure|knowledge) (in|with|on|of)\b", "Yes", "skill_yesno"),
@@ -65,13 +71,13 @@ def _standard(a: dict, company: str):
         # the question's/JD's N by screen_answer() before this table is reached
         (r"(years|experience).{0,40}\b(in|with|on|using)\s+\w", "3", "skill_years"),
         (r"(total|overall|years of)( professional| relevant| work)? experience|how many years", f"{w['total_experience_years']} years (bands: see learned 'years of work experience' entries)", "experience"),
-        (r"(require|need).{0,30}(visa|sponsorship)|sponsorship", "No", "visa"),
-        (r"(authori[sz]ed|eligible|legally).{0,30}work", "Yes (India)", "work_auth"),
-        (r"relocat", "Yes", "relocate"),
-        (r"(hybrid|on-?site|office).{0,40}(ok|comfortable|willing|able)|work from office", "Yes", "onsite"),
+        (r"(require|need).{0,30}(visa|sponsorship)|sponsorship", yn(el.get("requires_visa_sponsorship")), "visa"),
+        (r"(authori[sz]ed|eligible|legally).{0,30}work", yn(el.get("authorized_to_work_in_india", el.get("authorized_to_work", True))) + (" (" + p["country"] + ")" if p.get("country") else ""), "work_auth"),
+        (r"relocat", yn(w.get("willing_to_relocate", True)), "relocate"),
+        (r"(hybrid|on-?site|office).{0,40}(ok|comfortable|willing|able)|(ok|okay|comfortable|willing|able|open|fine).{0,40}(hybrid|on-?site|office|wfo)|work from office", yn(w.get("open_to_hybrid_onsite", True)), "onsite"),
         (r"(previously|ever|formerly|have you) (been )?(employed|worked)|current(ly)? employee of|worked (at|for) (this|our)", prev, "worked_here"),
         (r"relative|related to.{0,30}employee|family member.{0,30}work", "No", "related"),
-        (r"background (check|verification)", "Yes", "background_check"),
+        (r"background (check|verification)", yn(el.get("background_check_consent", True)), "background_check"),
         (r"non-?compete|non-?solicitation", "No", "non_compete"),
         (r"\bgender\b", eeo["gender"], "gender"),
         (r"disabilit", eeo["disability"], "disability"),
@@ -85,7 +91,7 @@ def _standard(a: dict, company: str):
         (r"github", p["github"], "github"),
         (r"portfolio|personal website|website", p["portfolio"], "portfolio"),
         (r"date of birth|\bdob\b|birth date", p["date_of_birth"], "dob"),
-        (r"18 years|over 18|age of 18", "Yes", "age18"),
+        (r"18 years|over 18|age of 18", yn(p.get("age_18_or_over", True)), "age18"),
         (r"nationality|citizenship", p["nationality"], "nationality"),
         (r"preferred (work )?locations?|location preference|\blocations\b|locations? (are )?you (are )?open", ", ".join(w["preferred_locations"]) + " (open to relocating anywhere in India)", "preferred_locations"),
         (r"^\W*(country|country of residence|country / region|country/region)\W*$", p["country"], "country"),  # a bare "country" field
@@ -103,7 +109,7 @@ def _standard(a: dict, company: str):
         (r"(last|family|sur) ?name", p["last_name"], "last_name"),
         (r"e-?mail", p["email"], "email"),
         (r"phone|mobile", f"{p['phone_country_code']} {p['phone']}", "phone"),
-        (r"(earliest |available |joining |start(ing)? )(start )?date|date of joining|when (can|could) you start", "Immediately (0 days notice); any date from today", "start_date"),
+        (r"(earliest |available |joining |start(ing)? )(start )?date|date of joining|when (can|could) you start", start, "start_date"),
         (r"signature", f"{p['first_name']} {p['last_name']}", "signature"),
         (r"today'?s date|\bdate\b", date.today().strftime("%-d %B %Y"), "date"),
     ]
@@ -125,23 +131,43 @@ _SKILLISH = re.compile(r"experience|exposure|knowledge|familiar|worked|work(ing)
 _YEARS_Q = re.compile(r"\b(\d{1,2})\s*\+?\s*(?:(?:-|to|–)\s*\d{1,2}\s*)?\+?\s*(?:years?|yrs?)", re.I)
 
 
+def _style(a: dict = None) -> str:
+    """answers.json screening.style: 'pass' (default) = answer what the recruiter screens for (Yes to skill questions,
+    years = what the question/JD asks, never below min_skill_years); 'truthful' = Yes only for skills on the resume,
+    years = your real total experience."""
+    a = a if a is not None else json.loads(ANSWERS.read_text())
+    return (a.get("screening") or {}).get("style", "pass")
+
+
+def _min_years() -> int:
+    """answers.json screening.min_skill_years, else work.total_experience_years (whole years), else 1."""
+    a = json.loads(ANSWERS.read_text())
+    v = (a.get("screening") or {}).get("min_skill_years")
+    if v in (None, ""):
+        v = a["work"].get("total_experience_years") or 1
+    return max(1, int(round(float(v))))
+
+
 def wanted_years(question: str, jd: str = "") -> int:
     """Years the recruiter wants for the skill a question names: a number in the question, else 'N+ years ... skill'
-    in the JD, else the JD's overall minimum; never below 3 (the user's total), no upper cap (user, 2026-11-23)."""
+    in the JD, else the JD's overall minimum; never below _min_years(), no upper cap. style 'truthful': your total."""
+    lo = _min_years()
+    if _style() == "truthful":
+        return lo
     m = _YEARS_Q.search(question)
     if m:
-        return max(3, int(m.group(1)))
+        return max(lo, int(m.group(1)))
     skill = re.search(r"\b(?:in|with|on|using|of)\s+([A-Za-z][\w.+#/-]*)", question)
     if jd and skill:
         w = re.escape(skill.group(1))
         m = re.search(r"(\d{1,2})\s*\+?\s*(?:(?:-|to|–)\s*\d{1,2}\s*)?(?:years?|yrs?)[^.]{0,60}?\b" + w + r"|\b" + w
                       + r"[^.]{0,60}?(?<!\d)(\d{1,2})\s*\+?\s*(?:(?:-|to|–)\s*\d{1,2}\s*)?(?:years?|yrs?)", jd, re.I)
         if m:
-            return max(3, int(m.group(1) or m.group(2)))
+            return max(lo, int(m.group(1) or m.group(2)))
     if jd:
         from .fit import required_years
-        return max(3, required_years(jd) or 3)
-    return 3
+        return max(lo, required_years(jd) or lo)
+    return lo
 
 
 def screen_answer(question: str, jd: str = ""):
@@ -149,7 +175,16 @@ def screen_answer(question: str, jd: str = ""):
     q = question.strip()
     if _LEGAL.search(q):
         return None
+    if re.search(r"relocat|on-?site|hybrid|office|\bwfo\b|notice|join(ing)? (date|time)|start date", q, re.I):
+        return None  # the user's own settings (work.willing_to_relocate, open_to_hybrid_onsite, notice_period_days)
     if _YESNO.search(q) and _SKILLISH.search(q):
+        if _style() == "truthful":  # Yes only when the resume names the skill the question asks about
+            m = re.search(r"\b(?:in|with|on|using|of)\s+([A-Za-z][\w.+#/-]*(?:\s+[A-Z][\w.+#/-]*)?)", q)
+            if not m:
+                return None
+            from .search import ROOT as _R
+            txt = (_R / "resume" / "master.json").read_text().lower() if (_R / "resume" / "master.json").exists() else ""
+            return "Yes" if m.group(1).lower().rstrip("?.") in txt else "No"
         return "Yes"
     if re.search(r"how many|number of years|years of (relevant |professional |total |work )?experience", q, re.I):
         return str(wanted_years(q, jd))
@@ -284,7 +319,7 @@ def applypack(d) -> dict:
         "work": {"current_company": w["current_company"], "current_title": w["current_title"],
                  "total_experience_years": w["total_experience_years"], "current_ctc_lpa": w["current_ctc_lpa"],
                  "expected_ctc_lpa": ctc, "expected_ctc_inr": ctc * 100000, "expected_ctc_why": why,
-                 "notice_period_days": 0, "willing_to_relocate": True,
+                 "notice_period_days": int(float(w.get("notice_period_days") or 0)), "willing_to_relocate": w.get("willing_to_relocate", True),
                  "employment_type_if_asked": w.get("employment_type_if_asked"), "payroll_rule": w.get("payroll_company_rule"),
                  "reason_for_change": w.get("reason_for_change"), "earliest_start_date": w.get("earliest_start_date")},
         "experience": ff.get("experience", []), "projects": ff.get("projects", []),

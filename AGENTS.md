@@ -103,8 +103,10 @@ Never create other to-do or list files.
    Tests/assignments: never skip the job. Apply, then `mark assessment <uid> --action "<test URL> | <steps, deadline>"` and tell the user.
 6. Stop at the number the user asked for. Report: applied (company, title, ATS), skipped (why, one line), anything they must do.
 
-**Screening answers**: follow `data/my_rules.md`. Default: give the answer the recruiter screens for (Yes to skill
-questions; years = what the JD asks, never below the user's total), keep legal answers truthful, salary/notice from answers.json.
+**Screening answers**: follow `data/answers.json` → `screening.style` (and `data/my_rules.md`). `pass` (default): give the
+answer the recruiter screens for (Yes to skill questions; years = what the JD asks, never below `min_skill_years` / the
+user's total). `truthful`: answer skill questions from the resume only. Notice period, salary, relocation, office work and
+legal answers always come from answers.json (`work`, `eligibility`); legal answers are always truthful.
 New question → choose the best answer yourself, then save it in `answers.json` → `learned` (question, answer, portal, company, date).
 
 ---

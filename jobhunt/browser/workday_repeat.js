@@ -5,8 +5,10 @@
 // Stops and returns the log at the first page with errors. Review the RULES for a new tenant before using it.
 async (page) => {
   const JOB = '__JOB_URL__', PDF = '__PDF__';
-  const RULES = [[/PAN card/i, 'Yes'], [/Passport Holder/i, 'Yes'], [/legally authorized/i, 'Yes'], [/sponsorship/i, 'No'],
-                 [/machine learning/i, 'Yes'], [/^/, 'No']];
+  const ME = /*ME*/globalThis.ME/*ME*/ || {}; const YN = v => v ? 'Yes' : 'No', IN = /india/i.test((ME.nationality || '') + ' ' + (ME.country || ''));
+  // legal answers from answers.json eligibility; review the RULES for a new tenant
+  const RULES = [[/PAN card/i, YN(IN)], [/Passport Holder/i, YN(ME.holds_passport !== false)], [/legally authorized/i, YN(ME.authorized !== false)], [/sponsorship/i, YN(!!ME.needs_sponsorship)],
+                 [/machine learning/i, ME.screening_style === 'truthful' ? 'No' : 'Yes'], [/^/, 'No']];
   const w = ms => page.waitForTimeout(ms); const log = [];
   const step = () => page.evaluate(() => document.body.innerText.match(/current step \d of \d\n[^\n]+/)?.[0] || 'none');
   const next = async () => { await page.locator('[data-automation-id="pageFooterNextButton"]').click({timeout: 5000}); await w(4500);
